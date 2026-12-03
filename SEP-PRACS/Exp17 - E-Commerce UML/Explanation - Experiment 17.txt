@@ -1,6 +1,9 @@
 EXPERIMENT 17 - CLASS DIAGRAM AND SEQUENCE DIAGRAM (E-COMMERCE APPLICATION)
-Tool: Draw.io (E-Commerce - Class and Sequence Diagrams.drawio, 2 pages, link in link.txt)
-(The sheet lists StarUML; Draw.io draws the same standard UML, as in Experiment 4.)
+Tools: StarUML (E-Commerce - Class and Sequence Diagrams.mdj - both diagrams in one project;
+       open it with File -> Open, then double-click each diagram in the Model Explorer)
+       Draw.io (E-Commerce - Class and Sequence Diagrams.drawio, 2 pages, link in link.txt)
+Both files contain the same two diagrams - submit whichever your professor wants
+(the sheet lists StarUML). The Draw.io file is also a picture of what the StarUML one shows.
 =====================================================================================
 
 WHAT THE EXPERIMENT ASKS
