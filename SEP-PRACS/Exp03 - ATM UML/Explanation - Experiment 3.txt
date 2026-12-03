@@ -1,0 +1,94 @@
+EXPERIMENT 3 - USE CASE DIAGRAM AND SEQUENCE DIAGRAM (ATM MANAGEMENT SYSTEM)
+Tool: Draw.io (file: ATM Management System.drawio, link in link.txt)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Draw two UML diagrams for an ATM Management System:
+1. A Use Case Diagram - WHO uses the ATM and WHAT they can do with it.
+2. A Sequence Diagram - step by step, what happens inside the system during one task
+   (we chose cash withdrawal).
+UML (Unified Modeling Language) is a standard set of drawing rules, so every software
+engineer reads these diagrams the same way.
+
+PART 1: USE CASE DIAGRAM
+The idea: a big-picture view of the system. It does not show HOW anything works, only
+WHO does WHAT.
+
+Symbols:
+- Stick figure (actor): someone or something outside the system that uses it
+  -> Customer, Bank Server, Technician
+- Rectangle (system boundary): the system itself -> "ATM Management System"
+- Oval (use case): one thing the system does -> Withdraw Cash, Check Balance ...
+- Plain line (association): this actor uses this feature
+- Dashed arrow <<include>>: this step ALWAYS happens as part of the other
+  -> Withdraw Cash includes Authenticate User (you cannot withdraw without your PIN)
+- Dashed arrow <<extend>>: this step SOMETIMES happens (optional extra)
+  -> Print Receipt extends Withdraw Cash (a receipt is optional)
+
+What our diagram says:
+- The Customer can check balance, withdraw, deposit, transfer money and change PIN.
+- All of those first need Authenticate User (card + PIN), so they all <<include>> it.
+- Withdraw, Deposit and Transfer change the account, so they also <<include>>
+  Update Account Balance.
+- The Bank Server handles authentication and balance updates.
+- The Technician refills cash and does maintenance.
+
+PART 2: SEQUENCE DIAGRAM (CASH WITHDRAWAL)
+The idea: like a comic strip of messages - who talks to whom and in what order.
+Time flows from top to bottom.
+
+Symbols:
+- Box/stick figure at the top + dotted vertical line (lifeline): a participant and its
+  "life" over time (Customer, ATM, Bank Server, Account Database)
+- Solid arrow: a request ("do this")
+- Dashed arrow: a reply ("done" / "here is the result")
+- Numbers 1, 2, 3...: the order things happen in
+- "opt" box: these steps only happen IF a condition is true
+
+The story it tells:
+1. Customer inserts card; ATM asks for the PIN.
+2. Customer enters PIN; ATM asks the Bank Server to verify it; the bank checks with the
+   Account Database.
+3. PIN is OK, so the ATM shows the menu.
+4. Customer picks Withdraw and enters an amount; the ATM sends the request to the bank.
+5. The bank checks the balance in the database.
+6. opt [balance >= amount]: only if there is enough money, the bank debits the account,
+   approves, and the ATM gives cash and receipt.
+7. The ATM ejects the card.
+A note explains the other case: not enough money -> "Insufficient balance", card returned.
+
+HOW WE DID IT
+1. Opened Draw.io (app.diagrams.net) - free website, no login.
+2. Made two pages in one file: Use Case Diagram and Sequence Diagram.
+3. Page 1: actors, a system boundary rectangle, use case ovals and connecting lines with
+   <<include>> and <<extend>> labels.
+4. Page 2: four lifelines, numbered request and reply arrows from top to bottom, and an
+   "opt" frame for the balance condition.
+5. Published it (File -> Share -> Publish -> Link) to get a shareable link.
+(In the lab you drag the same shapes from the UML section of Draw.io's shape panel.)
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"In this experiment I modelled an ATM Management System using two UML diagrams in Draw.io.
+The Use Case Diagram shows the three actors - Customer, Bank Server and Technician - and the
+functions each can use. I used <<include>> for Authenticate User, because every transaction
+must verify the card and PIN, and <<extend>> for Print Receipt, because it is optional. The
+Sequence Diagram shows the cash withdrawal flow over time between the Customer, ATM, Bank
+Server and Account Database. Solid arrows are requests and dashed arrows are replies. I used
+an opt fragment to show that the account is only debited and cash only dispensed when the
+balance is enough."
+
+LIKELY VIVA QUESTIONS
+Q: Include vs extend?
+A: Include is mandatory (always happens). Extend is optional (only sometimes).
+Q: What is an actor?
+A: Anyone or anything outside the system that interacts with it - a person (Customer) or
+   another system (Bank Server).
+Q: What does a lifeline show?
+A: One participant's existence over time in the sequence.
+Q: Solid vs dashed arrow?
+A: Solid = a message/request. Dashed = a return/reply.
+Q: What are opt and alt?
+A: opt = do this only if a condition is true. alt = if/else, two or more alternative paths.
+Q: Use case diagram vs sequence diagram?
+A: A use case diagram shows WHAT the system does (static, big picture). A sequence diagram
+   shows HOW one function happens step by step over time (dynamic).

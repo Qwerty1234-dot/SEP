@@ -1,0 +1,71 @@
+EXPERIMENT 17 - CLASS DIAGRAM AND SEQUENCE DIAGRAM (E-COMMERCE APPLICATION)
+Tool: Draw.io (E-Commerce - Class and Sequence Diagrams.drawio, 2 pages, link in link.txt)
+(The sheet lists StarUML; Draw.io draws the same standard UML, as in Experiment 4.)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Draw a Class Diagram and a Sequence Diagram for an E-Commerce Application (like an online
+shop) covering PRODUCT SELECTION and ORDER PLACEMENT.
+- Class diagram = the BLUEPRINT: what classes exist, their data and methods, how they connect.
+- Sequence diagram = the STORY: who sends which message to whom, in time order.
+
+PAGE 1: CLASS DIAGRAM (10 classes)
+User (abstract) - userId, name, email, password; login(), logout()
+Customer (is a User) - address, phone; browseProducts(), placeOrder()
+Admin (is a User) - role; addProduct(), updateStock()
+Cart - addItem(), removeItem(), getTotal()      CartItem - quantity; getSubtotal()
+Order - orderId, orderDate, status, totalAmount Payment - amount, method, status
+OrderItem - quantity, price                     Product - name, price, stock; isInStock()
+Category - name; getProducts()
+(- = private, + = public)
+
+THE 5 RELATIONSHIP TYPES USED
+1. Generalization (hollow triangle) - "is a": Customer is a User, Admin is a User.
+2. Composition (FILLED diamond) - strong "has a": the part cannot live without the whole.
+   Cart has CartItems; Order has OrderItems. Delete the order -> its items go too.
+3. Aggregation (HOLLOW diamond) - weak "has a": the part can live on its own.
+   Category has Products - delete a category and the products still exist.
+4. Association (plain line) with multiplicity:
+   Customer 1 --- 1 Cart (owns); Customer 1 --- 0..* Order (places);
+   Order 1 --- 1 Payment (paid by); CartItem / OrderItem 0..* --- 1 Product.
+5. Dependency (dashed arrow): Order <<create from>> Cart - an order is built from the cart.
+
+PAGE 2: SEQUENCE DIAGRAM
+Lifelines: Customer, :Web UI, :ProductService, :CartService, :OrderService,
+           :PaymentGateway, :Database. Time goes DOWN. 28 numbered messages.
+Part A - Product selection (1-16):
+ search -> ProductService queries the Database -> product list shown -> select product ->
+ details shown -> addToCart -> CartService checks stock in the Database -> cart updated.
+Part B - Order placement (17-28):
+ checkout -> OrderService.placeOrder -> calculateTotal() (SELF-MESSAGE) ->
+ PaymentGateway.processPayment -> paymentStatus, then an ALT box:
+   [payment successful] save order, update stock, orderId -> "Order confirmed"
+   [payment failed]     "Payment failed" shown to the customer
+Solid arrows = requests, dashed arrows = replies.
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I drew a class diagram and a sequence diagram for an e-commerce application in Draw.io. The
+class diagram has ten classes. Customer and Admin inherit from an abstract User class. I used
+composition for Cart-CartItem and Order-OrderItem, because items cannot exist without their
+cart or order, and aggregation for Category-Product, because products exist independently.
+Associations with multiplicities show that a customer owns one cart and places many orders,
+and each order has one payment. A dependency shows the order is created from the cart. The
+sequence diagram shows product selection - search, view details and add to cart with a stock
+check - and order placement, where the OrderService calculates the total, calls the payment
+gateway, and an alt fragment shows the success path that saves the order and updates stock,
+and the failure path that shows an error."
+
+LIKELY VIVA QUESTIONS
+Q: Composition vs aggregation?
+A: Composition (filled diamond) - the part dies with the whole (OrderItem without Order).
+   Aggregation (hollow diamond) - the part can exist alone (Product without Category).
+Q: Why is User abstract?  A: Every user is either a Customer or an Admin; User only holds
+   the shared attributes and methods.
+Q: What does 0..* mean?  A: Zero or more - a customer can have no orders or many.
+Q: What is a self-message?  A: An object calling its own method - calculateTotal() on
+   OrderService.
+Q: What does the alt fragment show?  A: If/else - exactly one path runs: payment success or
+   payment failure.
+Q: How are the two diagrams related?  A: The sequence diagram's participants and messages
+   come from the classes and methods in the class diagram (static structure vs dynamic
+   behaviour).

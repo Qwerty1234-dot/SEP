@@ -1,0 +1,76 @@
+EXPERIMENT 2 - SCRUM PRODUCT BACKLOG AND SPRINT BACKLOG (ONLINE FOOD ORDERING APP)
+Tool: Jira
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Plan an Online Food Ordering App the Scrum way: write down everything the app should do
+as short "user stories" (the Product Backlog), then pick which stories the team builds
+first (the Sprint Backlog). At least 8 user stories are needed.
+
+KEY IDEAS
+- Scrum: an Agile way of building software in short cycles instead of planning everything
+  up front.
+- User story: one feature written from the user's point of view:
+  "As a [who], I want [what], so that [why]."
+- Product Backlog: the full to-do list for the whole app. Every feature goes here.
+- Sprint: a short fixed period (usually 1-2 weeks) where the team builds a few features.
+- Sprint Backlog: the stories picked from the Product Backlog to finish in this sprint.
+- Story points: a rough size for each story (effort, not hours). We used 1, 2, 3, 5, 8.
+  Bigger = harder.
+
+Example story: "As a customer, I want to pay online using UPI, card or wallet so that I can
+complete my order securely." It got 8 points because payments are complex.
+
+WHAT WE DID
+1. Logged in to Jira (free Atlassian website) and created a Jira site.
+2. Created a Scrum space: Create space -> Software development -> Scrum -> Use template.
+   Named it "Online Food Ordering App", team-managed. Jira made a Backlog page and an
+   empty Sprint 1.
+3. Wrote 10 user stories in the "As a ... I want ... so that ..." format, covering three
+   kinds of user: customer, restaurant owner and delivery partner.
+4. Gave each story points through the "Story point estimate" field. Small tasks such as
+   login got 3; big ones such as payment and live tracking got 8.
+5. Put the 5 most essential stories into Sprint 1: login, browse restaurants, view menu,
+   cart and payment (24 points). Without these nobody can place an order at all.
+6. Left the other 5 stories in the Product Backlog for later sprints: search, order
+   tracking, reviews, menu management, delivery updates (24 points).
+
+THE 10 USER STORIES
+Sprint 1 (Sprint Backlog, 24 points):
+  OFOA-1  Register and log in                         3
+  OFOA-2  Browse restaurants by location and cuisine  5
+  OFOA-3  View menu with prices and photos            3
+  OFOA-4  Add and remove items in cart                5
+  OFOA-5  Pay online (UPI, card, wallet)              8
+Backlog (24 points):
+  OFOA-6  Search dishes by name                       3
+  OFOA-7  Track order in real time                    8
+  OFOA-8  Rate and review restaurants                 3
+  OFOA-9  Restaurant owner manages menu               5
+  OFOA-10 Delivery partner updates delivery status    5
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"In this experiment I applied Scrum to an Online Food Ordering App using Jira. I created a
+Scrum project and built a Product Backlog of 10 user stories in the standard As a / I want /
+so that format, covering customers, restaurant owners and delivery partners. I estimated
+each story using story points based on complexity. In sprint planning I chose the 5
+highest-priority stories, the ones needed for a customer to complete a basic order, and
+moved them into Sprint 1. That is the Sprint Backlog of 24 points. The other 5 stories stay
+in the Product Backlog for future sprints. This shows how Scrum breaks a big project into
+small, prioritised pieces delivered step by step."
+
+LIKELY VIVA QUESTIONS
+Q: Product Backlog vs Sprint Backlog?
+A: The Product Backlog is everything the app needs. The Sprint Backlog is only what the team
+   commits to finishing in this sprint.
+Q: Who owns the Product Backlog?
+A: The Product Owner, who decides priorities.
+Q: Why story points instead of hours?
+A: Teams are better at comparing effort ("this is bigger than that") than at guessing exact
+   hours.
+Q: Why were those 5 stories chosen for Sprint 1?
+A: They form the minimum working flow: log in -> browse -> menu -> cart -> pay. That is the
+   core of the product (the MVP, minimum viable product).
+Q: Other Scrum roles?
+A: The Scrum Master runs the process and removes blockers. The Development Team builds the
+   features.

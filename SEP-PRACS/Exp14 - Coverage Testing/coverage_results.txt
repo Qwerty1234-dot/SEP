@@ -1,0 +1,47 @@
+EXPERIMENT 14 - COVERAGE RESULTS   (run on 03 Dec 2026, 22:48, coverage.py 7.18.0)
+
+================ RUN 1: test_statement_coverage (TC01-TC03) ================
+$ coverage run --branch -m unittest -v test_statement_coverage
+test_TC01_invalid_input (test_statement_coverage.StatementCoverageTests.test_TC01_invalid_input)
+TC01: age -1 -> ValueError (runs S1, S2) ... ok
+test_TC02_child_tatkal (test_statement_coverage.StatementCoverageTests.test_TC02_child_tatkal)
+TC02: child, 100 km, Tatkal -> 100*2*0.5 + 100 = 200.0 (runs S3, S4, S5, S8, S9, S10) ... ok
+test_TC03_senior_tatkal (test_statement_coverage.StatementCoverageTests.test_TC03_senior_tatkal)
+TC03: senior, 100 km, Tatkal -> 100*2*0.6 + 100 = 220.0 (runs S6, S7) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+$ coverage report -m --include=railway_fare.py
+Name              Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------
+railway_fare.py      11      0      8      2    89%   22->24, 24->26
+-------------------------------------------------------------
+TOTAL                11      0      8      2    89%
+
+================ RUN 2: test_branch_coverage (TC01-TC06) ================
+$ coverage run --branch -m unittest -v test_branch_coverage
+test_TC04_adult_no_tatkal (test_branch_coverage.ExtraBranchTests.test_TC04_adult_no_tatkal)
+TC04: adult (30), 100 km, normal booking -> 200.0 ... ok
+test_TC05_zero_distance (test_branch_coverage.ExtraBranchTests.test_TC05_zero_distance)
+TC05: distance 0 -> ValueError (second half of the D1 condition) ... ok
+test_TC06_boundaries (test_branch_coverage.ExtraBranchTests.test_TC06_boundaries)
+TC06: boundary ages 11/12 and 59/60 pick the right concession ... ok
+test_TC01_invalid_input (test_statement_coverage.StatementCoverageTests.test_TC01_invalid_input)
+TC01: age -1 -> ValueError (runs S1, S2) ... ok
+test_TC02_child_tatkal (test_statement_coverage.StatementCoverageTests.test_TC02_child_tatkal)
+TC02: child, 100 km, Tatkal -> 100*2*0.5 + 100 = 200.0 (runs S3, S4, S5, S8, S9, S10) ... ok
+test_TC03_senior_tatkal (test_statement_coverage.StatementCoverageTests.test_TC03_senior_tatkal)
+TC03: senior, 100 km, Tatkal -> 100*2*0.6 + 100 = 220.0 (runs S6, S7) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+$ coverage report -m --include=railway_fare.py
+Name              Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------
+railway_fare.py      11      0      8      0   100%
+-------------------------------------------------------------
+TOTAL                11      0      8      0   100%

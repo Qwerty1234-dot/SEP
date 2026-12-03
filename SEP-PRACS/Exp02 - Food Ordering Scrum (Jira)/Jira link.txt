@@ -1,0 +1,12 @@
+Experiment 2 - Online Food Ordering App (Scrum Product Backlog and Sprint Backlog)
+
+This experiment was done directly in Jira, so there is no file to download.
+Open the backlog here (log in with your Atlassian account):
+https://wisionlab64.atlassian.net/jira/software/projects/OFOA/boards/2/backlog
+
+Space: Online Food Ordering App (key OFOA), Scrum template
+Sprint 1 (Sprint Backlog): OFOA-1 to OFOA-5, 24 story points
+Backlog (rest of Product Backlog): OFOA-6 to OFOA-10, 24 story points
+
+For your practical file: take a screenshot of the Backlog page. It shows both the
+Sprint Backlog and the Product Backlog with their story point totals.

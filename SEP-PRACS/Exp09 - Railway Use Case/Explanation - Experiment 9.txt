@@ -1,0 +1,87 @@
+EXPERIMENT 9 - USE CASE DIAGRAM (ONLINE RAILWAY RESERVATION SYSTEM)
+Tool: Draw.io (Railway Reservation - Use Case Diagram.drawio, link in link.txt)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Draw a Use Case Diagram for an Online Railway Reservation System (like the IRCTC website)
+with at least 4 actors and at least 6 use cases.
+
+WHAT IS A USE CASE DIAGRAM?
+A big-picture drawing of a system that answers:
+1. WHO uses the system? -> actors
+2. WHAT can each of them do? -> use cases
+It does NOT show how anything works inside. Like a restaurant menu with labels saying who
+orders what - the dishes and the customers, not the kitchen recipes.
+
+THE SYMBOLS
+- Stick figure = Actor: someone or something OUTSIDE the system that uses it (a person like
+  Passenger, or another system like Payment Gateway)
+- Oval = Use case: one feature, named with a verb ("Book Ticket")
+- Big rectangle = System boundary: everything inside is the railway system
+- Plain line = Association: this actor uses this feature
+- Dashed arrow <<include>> = the other use case ALWAYS happens as part of this one
+- Dashed arrow <<extend>> = an OPTIONAL extra that happens only sometimes
+
+OUR 5 ACTORS
+- Passenger: login, search trains, check seats, book, cancel, check PNR
+- Admin: adds trains and schedules, sets fares and quotas, sees reports
+- Ticket Checker (TTE): views the reservation chart, verifies tickets
+- Payment Gateway (outside system): handles payments and refunds
+- SMS / Email Service (outside system): sends booking confirmations
+Actors do not have to be humans - any outside system that talks to ours is an actor.
+
+OUR 16 USE CASES
+Passenger: Register/Login, Search Trains, Check Seat Availability, Book Ticket,
+           Cancel Ticket, Check PNR Status.
+Admin: Manage Trains & Schedules, Manage Fares & Quotas, View Booking Reports.
+TTE: View Reservation Chart, Verify Passenger Ticket.
+System / external: Make Payment, Process Refund, Send Booking Confirmation,
+                   Apply Concession, Download/Print E-Ticket.
+
+INCLUDE vs EXTEND (the tricky part)
+<<include>> = always. When you Book a Ticket the system ALWAYS checks seat availability,
+takes payment and sends a confirmation - so Book Ticket includes all three. Cancel Ticket
+always includes Process Refund.
+<<extend>> = only sometimes. When booking you MIGHT apply a senior/student concession or
+download/print the ticket - so these extend Book Ticket.
+Arrow direction:
+- include: from the main use case -> to the always-done step (Book Ticket -> Make Payment)
+- extend:  from the optional step -> to the main use case (Apply Concession -> Book Ticket)
+
+HOW WE DID IT
+1. Opened Draw.io.
+2. Drew a big rectangle for the system boundary.
+3. Placed actors outside it - Passenger on the left; staff and external systems on the right.
+4. Added ovals for every use case inside the boundary (colour-coded: blue = passenger,
+   purple = staff, green = external systems).
+5. Connected actors to their use cases with plain lines.
+6. Added dashed <<include>> and <<extend>> arrows, a legend, and published a link.
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I drew a use case diagram for an Online Railway Reservation System in Draw.io. It has five
+actors: Passenger, Admin and Ticket Checker are human users, and Payment Gateway and
+SMS/Email Service are external systems. There are sixteen use cases inside the system
+boundary. The Passenger can register, search trains, check seats, book and cancel tickets and
+check PNR status. The Admin manages trains, fares and reports, and the TTE views the
+reservation chart and verifies tickets. I used <<include>> for steps that always happen -
+Book Ticket includes Check Seat Availability, Make Payment and Send Confirmation, and Cancel
+Ticket includes Process Refund. I used <<extend>> for optional behaviour - Apply Concession
+and Download/Print E-Ticket extend Book Ticket."
+
+LIKELY VIVA QUESTIONS
+Q: What is an actor?
+A: Anything outside the system that interacts with it - a person or another system.
+Q: Primary vs secondary actor?
+A: Primary starts the interaction (Passenger books a ticket). Secondary helps the system
+   complete it (Payment Gateway processes the payment).
+Q: Include vs extend?
+A: Include is mandatory (always happens). Extend is optional (only under some condition).
+Q: Why is Payment Gateway an actor and not a use case?
+A: It is an external system outside our boundary; our system talks to it but does not
+   contain it.
+Q: What is generalization?
+A: An "is-a" relationship with a hollow triangle - e.g. Senior Citizen Passenger is a
+   Passenger and inherits all Passenger use cases.
+Q: Use case diagram vs sequence diagram?
+A: Use case shows WHAT the system does and WHO uses it. Sequence shows HOW one use case
+   happens step by step over time.

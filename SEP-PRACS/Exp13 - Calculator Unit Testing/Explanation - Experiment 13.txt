@@ -1,0 +1,91 @@
+EXPERIMENT 13 - UNIT TESTING WITH SPECIAL VALUE TESTING (CALCULATOR)
+Tools: Python + VS Code
+Files: calculator.py, test_calculator.py, test_output.txt,
+       Test Report - Calculator Special Value Testing.xlsx
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Write a calculator program, then write UNIT TESTS for it using Special Value Testing
+(zero, negative numbers and large values). Then RUN the tests and record the results.
+Different from Exps 11 and 12: there we only PLANNED test cases in Excel. Here we write real
+test code that checks the program AUTOMATICALLY.
+
+KEY IDEA 1: WHAT IS UNIT TESTING?
+A program is made of small pieces called functions (add(), divide()). Each piece is a UNIT.
+Unit testing = testing each unit on its own, automatically. A unit test is a tiny piece of
+code that says: "Call add(2, 3). The answer MUST be 5. If not, report a failure."
+   self.assertEqual(add(2, 3), 5)
+- assertEqual: checks two values are equal.
+- assertAlmostEqual: checks they are equal to many decimal places (for decimals).
+- assertRaises: checks the code gives the right ERROR (dividing by zero must raise
+  ZeroDivisionError, not crash or give a wrong answer).
+Why automatic? One command re-runs all 32 tests in under a second, every time the code
+changes. Like a checklist robot in a car factory testing every car the same way.
+
+KEY IDEA 2: WHAT IS SPECIAL VALUE TESTING?
+Instead of random inputs, test "special" values that experience says often break programs:
+- Zero: divide by zero crashes programs          -> divide(10, 0) must give a clear error
+- Negative: sign mistakes, sqrt of negatives    -> multiply(-4, -5) = 20; square_root(-9) error
+- Large: numbers too big to store               -> multiply(1e308, 10) = inf;
+                                                   power(10.0, 400) -> OverflowError
+- Decimal: some decimals cannot be stored exactly -> add(0.1, 0.2) = 0.30000000000000004
+- Invalid: text instead of a number             -> add("5", 3) -> TypeError
+It is a black-box technique: values are chosen from experience, not by reading the code.
+
+WHAT WE MADE
+1. calculator.py - 7 functions (add, subtract, multiply, divide, modulus, power,
+   square_root). Each checks its input and gives a clear error message instead of crashing.
+2. test_calculator.py - 32 tests in 5 groups: Zero (10), Negative (11), Large (7),
+   Decimal (2), Invalid (2). Each test has an ID like TC06.
+3. test_output.txt - the real result of running the tests: all 32 printed "ok", final line
+   "OK".
+4. Excel report - every test's input, expected output, ACTUAL output and Pass/Fail, plus a
+   summary: 32 out of 32 passed (100%).
+
+HOW TO RUN IT (VS Code terminal, inside this folder)
+   python3 -m unittest -v test_calculator
+Python finds every function starting with test_, runs it and prints e.g.
+   TC06 | Zero | divide(10, 0) | ZeroDivisionError ... ok
+   Ran 32 tests in 0.001s
+   OK
+If something were wrong it would print FAIL and show expected vs actual.
+
+INTERESTING RESULTS WORTH MENTIONING
+- 0.1 + 0.2 = 0.30000000000000004: computers store decimals in binary, so there is a tiny
+  rounding error. That is why we use assertAlmostEqual instead of assertEqual.
+- -7 % 3 = 2 in Python (not -1), because Python's remainder takes the sign of the divisor.
+- 1e308 x 10 = inf: too big for a float, so Python gives infinity.
+- 10.0 ** 400 -> OverflowError: too big, so Python raises an error.
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I wrote a calculator module in Python with add, subtract, multiply, divide, modulus, power
+and square root, each validating its input. I wrote 32 unit tests with Python's unittest
+framework using Special Value Testing, in five categories: zero (division and modulus by
+zero, zero as base or exponent), negative numbers (sign rules, negative exponents, square
+root of a negative), large values (big integers, float overflow to infinity and
+OverflowError), decimals (floating-point precision) and invalid input (text and None). I used
+assertEqual for exact results, assertAlmostEqual for decimals and assertRaises to check the
+correct error is raised. I ran the tests in VS Code with python3 -m unittest -v, all 32
+passed, and the results are recorded in an Excel test report."
+
+LIKELY VIVA QUESTIONS
+Q: What is unit testing?
+A: Testing individual units (functions/methods) of a program in isolation, usually
+   automatically.
+Q: Who usually writes unit tests?  A: The developers themselves, during coding.
+Q: What is special value testing?
+A: A black-box technique where the tester chooses inputs known to cause problems (zero,
+   negatives, very large values, invalid types) based on experience.
+Q: What is unittest?
+A: Python's built-in testing framework. Test classes extend unittest.TestCase; test methods
+   start with test_.
+Q: assertEqual vs assertAlmostEqual?
+A: assertEqual needs an exact match; assertAlmostEqual allows tiny differences (needed for
+   decimals because of floating-point rounding).
+Q: What does assertRaises do?
+A: Passes only if the code raises the expected error, e.g. ZeroDivisionError.
+Q: Why does 0.1 + 0.2 not equal 0.3?
+A: Decimals are stored in binary and 0.1 and 0.2 cannot be represented exactly.
+Q: Advantages of automated unit testing?
+A: Fast, repeatable, catches bugs early, and makes it safe to change code (regression
+   testing - re-running old tests to check nothing broke).

@@ -1,0 +1,71 @@
+EXPERIMENT 19 - EQUIVALENCE CLASS + BOUNDARY VALUE TEST CASES (RAILWAY TICKET BOOKING)
+Tool: MS Excel (ECP and BVA Test Cases - Railway Ticket Booking.xlsx)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Design test cases for a Railway Ticket Booking form using BOTH Equivalence Class
+Partitioning (ECP) and Boundary Value Analysis (BVA), for two inputs: PASSENGER AGE and
+TICKET QUANTITY. This combines Experiments 11 and 12.
+
+THE FORM RULES
+- Passenger age: a whole number from 5 to 120
+- Ticket quantity: a whole number from 1 to 6 per booking
+- The booking is accepted only if BOTH are valid.
+(Min and max are yellow cells on the Requirements sheet - change them and every boundary
+value and expected result updates.)
+
+PART 1: EQUIVALENCE CLASSES (12 classes)
+Split each input into groups that behave the same; test ONE value from each group.
+Age:      EC1 5-120 VALID (35) | EC2 below 5 (2) | EC3 above 120 (150) | EC4 text (abc) |
+          EC5 blank | EC6 decimal (30.5)
+Quantity: EC7 1-6 VALID (3) | EC8 below 1 (-2) | EC9 above 6 (10) | EC10 text (two) |
+          EC11 blank | EC12 decimal (2.5)
+12 ECP test cases (TC01-TC12): each changes ONLY ONE field to an invalid class, so you know
+which field caused the error. TC12 makes both invalid to check both errors appear together.
+Coverage sheet: all 12 classes covered = 100%.
+
+PART 2: BOUNDARY VALUES
+Bugs hide at the EDGES (< instead of <=). Test on, just inside and just outside each limit:
+             min-1  min  min+1  nominal  max-1  max  max+1
+   Age:        4     5     6       63     119   120   121
+   Quantity:   0     1     2        4       5     6     7
+ROBUST BVA for n = 2 inputs = 6n + 1 = 13 test cases (TC13-TC25):
+- vary AGE through its 6 edge values while quantity stays at nominal (4),
+- vary QUANTITY through its 6 edge values while age stays at nominal (63),
+- plus one case with both at nominal.
+(Why keep the other input at nominal? Same idea as ECP - only one thing is "risky" at a
+time, so a failure points to one cause. This is the "single fault assumption".)
+Normal BVA would be 4n + 1 = 9 (without min-1 and max+1).
+
+TOTAL: 25 test cases - 10 expected to be accepted, 15 rejected.
+Expected Result is a formula; the yellow Actual Result column is filled in when you run the
+tests on the real form, and Status then shows Pass / Fail.
+
+ECP vs BVA - WHY USE BOTH?
+- ECP checks one value from INSIDE each group -> catches wrong handling of whole groups
+  (e.g. text or blank not rejected).
+- BVA checks the EDGES of the valid range -> catches off-by-one mistakes (e.g. 120 rejected
+  because the code says age < 120).
+Together they find more bugs than either alone.
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I designed test cases for a railway booking form with two inputs - passenger age from 5 to
+120 and ticket quantity from 1 to 6 - using both equivalence class partitioning and boundary
+value analysis in Excel. For ECP I made twelve classes, one valid and five invalid for each
+input - below range, above range, text, blank and decimal - and twelve test cases where only
+one field is invalid at a time. For BVA I used robust boundary values, min-1, min, min+1,
+nominal, max-1, max and max+1, giving 6n + 1 = 13 test cases: each input goes through its
+edge values while the other is held at its nominal value. That makes 25 test cases in total,
+with expected results calculated by formula and 100% class coverage."
+
+LIKELY VIVA QUESTIONS
+Q: Why combine ECP and BVA?  A: ECP covers each group of inputs; BVA covers the edges where
+   off-by-one errors happen. They complement each other.
+Q: How many robust BVA cases for 2 inputs?  A: 6n + 1 = 13. Normal BVA: 4n + 1 = 9.
+Q: Why hold one input at nominal?  A: Single fault assumption - failures are usually caused by
+   one input at a time, and it makes the cause of a failure clear.
+Q: What is worst-case BVA?  A: Testing every combination of boundary values of all inputs -
+   5^n (normal) or 7^n (robust) = 49 cases for 2 inputs robust.
+Q: Valid vs invalid equivalence class?  A: Valid = accepted inputs; invalid = inputs that
+   must be rejected with an error.
+Q: Black-box or white-box?  A: Both techniques are black-box - based on the requirements only.

@@ -1,0 +1,82 @@
+EXPERIMENT 4 - CLASS DIAGRAM (LIBRARY MANAGEMENT SYSTEM)
+Tool: Draw.io (file: Library Management System.drawio, link in link.txt)
+(The sheet lists StarUML; we used Draw.io, which draws the same standard UML.)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Draw a Class Diagram for a Library Management System that shows four kinds of
+relationship: inheritance, association, aggregation and dependency.
+A class diagram is a BLUEPRINT OF THE CODE: what "things" (classes) the program has, what
+information each stores, what actions it can do, and how they are connected.
+
+WHAT A CLASS BOX LOOKS LIKE (3 parts)
+  +---------------------+
+  |       Book          |  1. class name
+  +---------------------+
+  | - isbn : String     |  2. attributes (data it stores)
+  | - title : String    |
+  +---------------------+
+  | + getDetails()      |  3. methods (actions it can do)
+  +---------------------+
+- (minus) = private: only this class can use it
++ (plus)  = public: other classes can use it
+: String / : int / : Date = the data type
+<<abstract>> / italic name = abstract class: cannot be created directly, only a parent
+
+THE 7 CLASSES
+- Person (abstract): name, email, phone, login/logout - common to everyone
+- Member: a library user who searches, borrows and returns books
+- Librarian: staff who add/remove books, issue books and collect fines
+- Library: the library itself - name, address, catalog search
+- Book: ISBN, title, author, whether available
+- Loan: one book borrowed - issue date, due date, return date
+- Fine: penalty for late return - amount, whether paid
+
+THE 4 RELATIONSHIPS (the main point)
+1. Inheritance ("is a") - solid line with a HOLLOW TRIANGLE pointing to the parent.
+   Member is a Person; Librarian is a Person. They automatically get name, email, phone
+   and login() from Person.
+2. Association ("is linked to") - plain solid line.
+   Member borrows Loan; Librarian issues Loan; Loan is for a Book.
+   Numbers at the ends are MULTIPLICITY (how many): 1 = exactly one, 0..* = zero or more,
+   1..* = at least one. One Member can have 0..* Loans; each Loan is for exactly 1 Book.
+3. Aggregation ("has a", parts can live on their own) - line with a HOLLOW DIAMOND on the
+   whole. Library has Books; Library has Librarians. If the library closed, the books and
+   librarians would still exist, so it is aggregation, not composition.
+4. Dependency ("temporarily uses") - DASHED ARROW.
+   Loan --> Fine labelled <<create>>: Loan only uses Fine briefly when calculateFine()
+   runs. It is the weakest relationship.
+
+HOW WE DID IT
+1. Opened Draw.io in the browser.
+2. Drew 7 class boxes with name, attributes and methods.
+3. Connected them with the 4 relationship types using the correct arrowhead for each.
+4. Added multiplicities (1, 0..*, 1..*) and labels (borrows, issues, has, <<create>>).
+5. Added a legend box explaining the symbols, then published a link.
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I designed a class diagram for a Library Management System with seven classes: Person,
+Member, Librarian, Library, Book, Loan and Fine. Each class shows attributes and methods
+with access modifiers - minus for private, plus for public. I showed inheritance with Member
+and Librarian extending an abstract Person class. I used association with multiplicities -
+one Member can have zero or more Loans, and each Loan is for exactly one Book. I used
+aggregation between Library and Book, because a library has books but the books can exist
+independently. Finally a dependency from Loan to Fine, because Loan only uses Fine
+temporarily when calculating a late fee."
+
+LIKELY VIVA QUESTIONS
+Q: Aggregation vs composition?
+A: Aggregation (hollow diamond): parts can exist without the whole. Composition (filled
+   diamond): parts die with the whole - a house's rooms do not exist without the house.
+Q: Association vs dependency?
+A: Association is a lasting link (the class keeps a reference). Dependency is temporary use,
+   for example inside one method only.
+Q: Why is Person abstract?
+A: Nobody is just a "Person" in this system - everyone is a Member or a Librarian.
+Q: What is multiplicity?
+A: How many objects of one class can be linked to one object of another (1, 0..*, 1..*).
+Q: What do + and - mean?
+A: Public and private. Others are # (protected) and ~ (package).
+Q: Class diagram vs sequence diagram?
+A: Class diagram = static structure (what exists, how it connects). Sequence diagram =
+   behaviour over time (who calls whom, in what order).

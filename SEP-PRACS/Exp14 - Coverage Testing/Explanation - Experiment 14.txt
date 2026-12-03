@@ -1,0 +1,83 @@
+EXPERIMENT 14 - TEST PLAN, STATEMENT COVERAGE AND BRANCH COVERAGE
+Tools: Python + VS Code + coverage.py
+Files: railway_fare.py (program under test), test_statement_coverage.py,
+       test_branch_coverage.py, coverage_results.txt (real output),
+       htmlcov_branch/index.html (coverage report - open in a browser),
+       Test Plan and Coverage Report - Railway Fare.docx
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Write a test plan for a program, then test it and measure STATEMENT coverage and BRANCH
+coverage.
+
+THE PROGRAM WE TESTED (railway_fare.py)
+calculate_fare(age, distance, is_tatkal):
+- age < 0 or distance <= 0 -> error
+- fare = Rs 2 per km
+- child (age < 12) -> 50% off;  senior (age >= 60) -> 40% off;  adult -> no discount
+- Tatkal booking -> + Rs 100
+
+WHAT IS COVERAGE?
+This is WHITE-BOX testing: we look INSIDE the code and check how much of it our tests
+actually ran.
+1. Statement coverage = statements run / total statements x 100
+   "Did every LINE run at least once?"
+2. Branch coverage = branches taken / total branches x 100
+   Every decision (if / elif) has two outcomes, TRUE and FALSE - each is a branch.
+   "Did every decision go BOTH ways?"
+Our program: 4 decisions -> 8 branches (B1..B8).
+
+THE BIG LESSON: 100% STATEMENTS != 100% BRANCHES
+Test set 1 (TC01-TC03): invalid age, a child with Tatkal, a senior with Tatkal.
+ - Every line ran -> statement coverage 100%.
+ - BUT we never tested an ADULT (the "not child, not senior" path) and never tested a NORMAL
+   booking (Tatkal = False). Those are just the FALSE side of a decision - they have no
+   extra line of their own - so statement coverage could not notice they were missing.
+ - Branch coverage: 6 of 8 = 75%. coverage.py reports "Missing: 22->24, 24->26" (the adult
+   path and the non-Tatkal path) and an overall Cover of 89%.
+Test set 2 adds TC04 (adult, normal booking), TC05 (distance 0) and TC06 (boundary ages
+11/12/59/60).
+ - Result: 100% statement AND 100% branch coverage, all 6 tests pass.
+If the adult fare had a bug, test set 1 would never have found it. That is why branch
+coverage is STRONGER than statement coverage.
+
+THE TEST PLAN (in the Word file)
+A test plan is the document that says WHAT will be tested, HOW, WITH WHAT, and WHEN it is
+"done". Ours has: test plan ID, test item, features to test / not test, approach
+(white-box, statement then branch coverage), pass/fail criteria (all tests pass AND 100%
+statement AND 100% branch coverage), suspension criteria, environment, deliverables,
+schedule, responsibilities and risks - plus the test case table and the results.
+
+HOW TO RUN IT YOURSELF (VS Code terminal, inside this folder)
+   pip install coverage
+   coverage run --branch -m unittest -v test_statement_coverage
+   coverage report -m          -> 100% statements, 2 branches missing (89%)
+   coverage run --branch -m unittest -v test_branch_coverage
+   coverage report -m          -> 100%
+   coverage html               -> open htmlcov/index.html (missed branches shown in colour)
+(--branch is what turns on branch measurement.)
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I prepared a test plan for a railway fare calculator and measured coverage with Python's
+coverage.py. The function has 10 statements and four decisions, which give eight branches. My
+first test set - an invalid input, a child with Tatkal and a senior with Tatkal - executed
+every statement, so statement coverage was 100%, but branch coverage was only 75% because the
+adult path and the non-Tatkal path were never taken. I added an adult normal-booking test, a
+zero-distance test and boundary-age tests, which raised branch coverage to 100% with all six
+tests passing. This shows that branch coverage is a stronger criterion than statement
+coverage."
+
+LIKELY VIVA QUESTIONS
+Q: What is a test plan?  A: A document describing the scope, approach, resources, schedule,
+   pass/fail criteria and deliverables of testing (IEEE 829).
+Q: Statement coverage formula?  A: (statements executed / total statements) x 100.
+Q: Branch coverage formula?  A: (branches taken / total branches) x 100.
+Q: Which is stronger?  A: Branch coverage. 100% branch implies 100% statement, not the
+   reverse - as our test set 1 shows.
+Q: Is coverage testing black-box or white-box?  A: White-box - it needs the code.
+Q: Does 100% coverage mean the program has no bugs?  A: No. It only means every line /
+   branch ran; the expected results could still be wrong, or a requirement could be missing.
+Q: What is condition coverage / path coverage?  A: Condition coverage tests every individual
+   condition (age < 0 and distance <= 0 separately) as True and False. Path coverage tests
+   every possible route through the code - the strongest and most expensive.
+Q: What tool did you use?  A: coverage.py with the --branch option, and unittest.

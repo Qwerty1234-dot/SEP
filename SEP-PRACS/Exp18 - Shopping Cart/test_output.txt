@@ -1,0 +1,24 @@
+Command: python3 -m unittest -v test_shopping_cart
+Run on: 03 Dec 2026, 22:45
+----------------------------------------
+test_01_subtotal (test_shopping_cart.TestShoppingCart.test_01_subtotal)
+Subtotal = sum of price x quantity ... ok
+test_02_no_discount_with_delivery (test_shopping_cart.TestShoppingCart.test_02_no_discount_with_delivery)
+Below 1000: 0% discount; below 500 so Rs 50 delivery ... ok
+test_03_five_percent (test_shopping_cart.TestShoppingCart.test_03_five_percent)
+1000 to 1999.99: 5% discount, free delivery ... ok
+test_04_ten_percent (test_shopping_cart.TestShoppingCart.test_04_ten_percent)
+2000 to 4999.99: 10% discount (worked example in the flowchart) ... ok
+test_05_fifteen_percent (test_shopping_cart.TestShoppingCart.test_05_fifteen_percent)
+5000 and above: 15% discount ... ok
+test_06_slab_boundaries (test_shopping_cart.TestShoppingCart.test_06_slab_boundaries)
+Exact slab edges get the higher slab ... ok
+test_07_invalid_items (test_shopping_cart.TestShoppingCart.test_07_invalid_items)
+Price must be > 0 and quantity a whole number >= 1 ... ok
+test_08_empty_cart (test_shopping_cart.TestShoppingCart.test_08_empty_cart)
+Checkout with an empty cart is rejected ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK

@@ -1,0 +1,58 @@
+Sample run of shopping_cart.py (user inputs shown after each prompt)
+
+
+--- SHOPPING CART MENU ---
+1. Add item   2. View cart   3. Checkout   4. Exit
+Enter choice: 1
+Item name: Shirt
+Price (Rs): 799
+Quantity: 2
+Added 2 x Shirt to the cart.
+
+--- SHOPPING CART MENU ---
+1. Add item   2. View cart   3. Checkout   4. Exit
+Enter choice: 1
+Item name: Shoes
+Price (Rs): 1499
+Quantity: 1
+Added 1 x Shoes to the cart.
+
+--- SHOPPING CART MENU ---
+1. Add item   2. View cart   3. Checkout   4. Exit
+Enter choice: 1
+Item name: Socks
+Price (Rs): -50
+Quantity: 1
+Invalid item: Price must be greater than 0
+
+--- SHOPPING CART MENU ---
+1. Add item   2. View cart   3. Checkout   4. Exit
+Enter choice: 2
+1. Shirt - Rs 799.00 x 2
+2. Shoes - Rs 1499.00 x 1
+
+--- SHOPPING CART MENU ---
+1. Add item   2. View cart   3. Checkout   4. Exit
+Enter choice: 5
+Invalid choice. Please enter 1, 2, 3 or 4.
+
+--- SHOPPING CART MENU ---
+1. Add item   2. View cart   3. Checkout   4. Exit
+Enter choice: 3
+==============================================
+                     BILL                     
+==============================================
+Item                  Price  Qty        Amount
+----------------------------------------------
+Shirt                799.00    2       1598.00
+Shoes               1499.00    1       1499.00
+----------------------------------------------
+Subtotal                               3097.00
+Discount (10%)                         -309.70
+Amount after discount                  2787.30
+GST (18%)                               501.71
+Delivery charge                           0.00
+==============================================
+TOTAL PAYABLE (Rs)                     3289.01
+==============================================
+Thank you for shopping!

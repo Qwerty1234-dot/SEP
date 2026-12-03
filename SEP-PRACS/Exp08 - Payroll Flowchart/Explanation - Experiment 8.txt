@@ -1,0 +1,92 @@
+EXPERIMENT 8 - MODULAR FLOWCHART AND PSEUDOCODE (EMPLOYEE PAYROLL SYSTEM)
+Tools: Draw.io (Employee Payroll - Modular Flowchart.drawio, 5 pages, link in link.txt)
+       MS Word (Payroll Pseudocode - Experiment 8.docx)
+       Flowgorithm (Employee Payroll.fprg - runs on Windows)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Make a modular flowchart and pseudocode for an Employee Payroll System - a program that
+calculates an employee's salary, allowances, deductions and final take-home pay.
+
+THREE KEY IDEAS
+1. Flowchart: a picture of a program's steps using standard shapes:
+   - Oval: Start / Stop / Return
+   - Parallelogram: Input or Output (Input BASIC, Output payslip)
+   - Rectangle: a calculation (DA <- BASIC x 0.40)
+   - Diamond: a yes/no question (Is GROSS <= 25000 ?)
+   - Rectangle with double sides: call another module (CalcAllowances())
+   - Arrow: which step comes next
+2. Pseudocode: the same steps written in simple English-like code, not a real language.
+   GROSS <- BASIC + DA + HRA + TA   ("<-" means "calculate and store")
+3. Modular (the main point): instead of one huge flowchart, the program is split into small
+   modules, each doing ONE job. Main is like a manager that calls each worker in order.
+   (Like making tea: "boil water", "add tea", "add milk", "serve" as separate small tasks.)
+
+HOW PAYROLL WORKS
+- Basic salary: the fixed main salary (typed in)
+- DA (Dearness Allowance): 40% of basic - covers rising prices
+- HRA (House Rent Allowance): 20% of basic - for rent
+- TA (Travel Allowance): Rs 2,000 fixed
+- Gross salary = Basic + DA + HRA + TA (total before cuts)
+- PF (Provident Fund): 12% of basic - retirement savings
+- PT (Professional Tax): Rs 200 fixed
+- Income tax: slabs - gross <= 25,000 -> 0%; <= 50,000 -> 5%; above -> 10%
+- Net salary = Gross - all deductions (take-home pay)
+(These rates are simplified values for the experiment, not real government rates.)
+
+OUR 6 MODULES
+1. Main - asks how many employees, then LOOPS that many times calling the 5 modules.
+2. InputEmployee - reads ID, name, basic. VALIDATION: if basic <= 0, shows "Invalid,
+   re-enter" and asks again (a loop back).
+3. CalcAllowances - DA, HRA, TA and Gross.
+4. CalcDeductions - PF, PT and income tax using decision diamonds (tax slabs).
+5. CalcNet - Net = Gross - Total deductions.
+6. PrintPayslip - shows everything neatly.
+
+WORKED EXAMPLE (Basic = Rs 30,000)
+DA 12,000 + HRA 6,000 + TA 2,000 -> Gross 50,000
+PF 3,600 + PT 200 + Tax (5% of 50,000) 2,500 -> Total deductions 6,300
+Net salary = 50,000 - 6,300 = Rs 43,700
+Test employees in the Word file: Basic 10,000 -> Net 16,600 (no tax);
+30,000 -> 43,700 (5%); 50,000 -> 67,600 (10%).
+
+THE THREE THINGS WE MADE
+1. Draw.io flowchart, 5 pages: Main on page 1, then one page per module.
+2. Word document: aim, theory, rules, pseudocode for every module, 3 test employees and a
+   sample payslip. (Fill in name / roll no / date.)
+3. Flowgorithm file: a flowchart you can actually RUN on Windows. Flowgorithm allows only one
+   return value per function, so it is split into smaller functions (CalcDA, CalcHRA, ...).
+   Test it with Basic = 30000; net salary should be 43700.
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I designed an Employee Payroll System using a modular approach. The Main module reads the
+number of employees and, in a loop, calls five modules: InputEmployee, CalcAllowances,
+CalcDeductions, CalcNet and PrintPayslip. InputEmployee validates that the basic salary is
+positive. CalcAllowances calculates DA at 40%, HRA at 20% and a fixed TA, and adds them to get
+gross salary. CalcDeductions calculates PF at 12%, a fixed professional tax and income tax
+using decision boxes for three slabs. CalcNet subtracts total deductions from gross, and
+PrintPayslip displays it. I drew the flowchart in Draw.io with one page per module, wrote
+matching pseudocode and tested it with three employees, one in each tax slab. For example a
+basic of Rs 30,000 gives gross Rs 50,000 and net salary Rs 43,700."
+
+LIKELY VIVA QUESTIONS
+Q: What is a modular flowchart?
+A: A flowchart split into a main module and smaller sub-modules, each drawn separately and
+   called from the main one.
+Q: Advantages of modular design?
+A: Easier to understand, test and change; modules can be reused. If tax rules change, only
+   CalcDeductions changes.
+Q: Symbol for calling a module?
+A: The predefined process symbol - a rectangle with double vertical lines on the sides.
+Q: Flowchart vs pseudocode?
+A: Flowchart is a diagram; pseudocode is English-like text. Both show the same logic before
+   real coding.
+Q: What does the diamond do?
+A: Asks a yes/no question and splits the flow into two paths (tax slabs, input validation).
+Q: What is a loop in a flowchart?
+A: An arrow going back to an earlier step so it repeats (each employee; re-entering an
+   invalid salary).
+Q: Gross vs net salary?
+A: Gross is before deductions; net is take-home pay after deductions.
+Q: What is Flowgorithm?
+A: A free tool that lets you build a flowchart and run it like a program to test the logic.

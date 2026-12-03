@@ -1,0 +1,84 @@
+EXPERIMENT 11 - EQUIVALENCE CLASS TEST CASES (STUDENT ADMISSION FORM)
+Tool: MS Excel (Equivalence Class Test Cases - Student Admission Form.xlsx)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Make test cases for a Student Admission Form using Equivalence Class Testing. The form checks
+the student's AGE and PERCENTAGE.
+
+WHAT IS SOFTWARE TESTING?
+Checking that software does what it should, and rejects wrong input properly.
+A test case is one planned check: "If I enter THIS input, I expect THIS result."
+
+THE PROBLEM
+Age could be 1, 2, 3 ... 100, -5, 18.5, "abc", blank ... endless possible inputs. We cannot
+test them all.
+
+THE SOLUTION: EQUIVALENCE CLASSES
+Split all possible inputs into GROUPS (classes) where every value should be treated the same
+way, then test just ONE value from each group.
+Analogy: a cinema allows 18+ for an adult film. You do not test 18, 19, 20 ... 80. You test
+one adult age (25 - allowed) and one child age (12 - refused).
+- Valid class: input the form should ACCEPT.
+- Invalid class: input the form should REJECT with an error.
+
+OUR FORM RULES
+- Age: a whole number from 17 to 25
+- Percentage: a number from 60 to 100 (decimals allowed, e.g. 92.5)
+
+OUR 12 CLASSES
+Age:        EC1 17-25 (VALID, 20) | EC2 below 17 (15) | EC3 above 25 (30) |
+            EC4 letters (abc) | EC5 blank | EC6 decimal (18.5)
+Percentage: EC7 60-100 (VALID, 75) | EC8 0 to below 60 (45) | EC9 above 100 (105) |
+            EC10 negative (-10) | EC11 letters (xyz) | EC12 blank
+2 valid and 10 invalid classes (most bugs hide in invalid inputs).
+
+OUR 13 TEST CASES - THE IMPORTANT RULE
+Change only ONE thing at a time: one field gets a bad value, the other stays good.
+- TC02: Age 15 (bad), Percentage 75 (good) -> "Age must be between 17 and 25"
+- TC07: Age 20 (good), Percentage 45 (bad) -> "Minimum 60% required"
+Why? If both were wrong you would not know WHICH field caused the error.
+TC12 is the exception: both bad on purpose, to check BOTH errors are shown together.
+TC01 and TC13 are all-valid -> "Admission form accepted".
+
+COLUMNS OF EACH TEST CASE
+TC ID | Description | Inputs | Classes covered | Expected Result (what SHOULD happen) |
+Actual Result (what DID happen - filled in when you run the test) | Status (Pass if actual =
+expected, otherwise Fail).
+
+THE EXCEL FILE
+Sheet 1 Requirements, Sheet 2 Equivalence Classes, Sheet 3 Test Cases (Expected Result is a
+formula from the rules; yellow Actual Result is left for you to fill), Sheet 4 Coverage -
+every one of the 12 classes is tested at least once = 100% coverage.
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I designed test cases for a Student Admission Form using Equivalence Class Partitioning in
+Excel. The form accepts age from 17 to 25 as a whole number and percentage from 60 to 100. I
+divided each input into equivalence classes: one valid class each, plus invalid classes for
+values below range, above range, non-numeric, blank, and decimal age or negative percentage -
+12 classes in total, 2 valid and 10 invalid. I wrote 13 test cases choosing one
+representative value from each class. In each test only one field is invalid so the cause of
+an error is clear; one test checks both fields invalid together and two check valid inputs.
+The expected results are calculated by formula, and a coverage sheet shows all 12 classes are
+covered - 100% class coverage."
+
+LIKELY VIVA QUESTIONS
+Q: What is equivalence class partitioning?
+A: A black-box testing technique that divides input data into groups that should behave the
+   same, then tests one value from each group.
+Q: Why use it?  A: It reduces the number of test cases while still covering all input types.
+Q: Valid vs invalid class?
+A: Valid = inputs the system should accept; invalid = inputs it should reject.
+Q: Black-box or white-box?  A: Black-box - only inputs and outputs, not the code.
+Q: Why test only one invalid input at a time?
+A: So if the test fails we know exactly which input caused it; several invalid inputs can
+   hide each other's errors.
+Q: How many classes for a range like 17-25?
+A: At least three: one valid (inside) and two invalid (below and above). We added blank,
+   text and decimal too.
+Q: Expected vs actual result?
+A: Expected = what should happen per the requirements; actual = what really happens. If they
+   match, the test passes.
+Q: Weakness of this technique?
+A: It does not specifically test the EDGES of ranges (16, 17, 25, 26) where bugs are common -
+   that is Boundary Value Analysis (Experiment 12).

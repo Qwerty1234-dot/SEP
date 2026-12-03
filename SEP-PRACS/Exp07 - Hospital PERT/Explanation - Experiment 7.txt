@@ -1,0 +1,88 @@
+EXPERIMENT 7 - PERT CHART (HOSPITAL MANAGEMENT SYSTEM)
+Tools: MS Excel (PERT Analysis - Hospital Management System.xlsx)
+       Draw.io (PERT Chart - Hospital Management System.drawio, link in link.txt)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Make a PERT chart for building a Hospital Management System, using three time estimates
+(optimistic, most likely, pessimistic) for every activity, and calculate the expected time.
+
+WHAT IS PERT?
+PERT = Program Evaluation and Review Technique. A planning method for projects where you are
+NOT SURE exactly how long tasks will take (very common in software). Instead of one guess,
+each task gets three:
+- Optimistic (O): best case, everything goes right      (Testing: 4 days)
+- Most likely (M): normal case                           (Testing: 6 days)
+- Pessimistic (P): worst case, lots of problems          (Testing: 14 days)
+
+FORMULA 1: EXPECTED TIME
+   te = (O + 4M + P) / 6
+Why 4M? The most likely value is the most probable, so it gets 4 times more weight.
+1 + 4 + 1 = 6 parts, so divide by 6 (a weighted average).
+Testing: (4 + 4x6 + 14) / 6 = 42 / 6 = 7 days.
+
+FORMULA 2: VARIANCE (how uncertain)
+   variance = ((P - O) / 6)^2
+Big gap between best and worst case = high variance = risky task.
+Testing: ((14 - 4)/6)^2 = 2.78 (uncertain). Deployment: ((3 - 1)/6)^2 = 0.11 (predictable).
+
+THE PERT CHART (NETWORK DIAGRAM)
+Not bars - a network of boxes and arrows.
+- Box (node) = an activity.  Arrow = a dependency ("this must finish before that starts").
+Each box shows 6 numbers:
+   top row:    ES | O/M/P | EF
+   middle:     activity name and te
+   bottom row: LS | Slack | LF
+- ES (Earliest Start) = the biggest EF of all tasks before it
+- EF (Earliest Finish) = ES + te
+- LF (Latest Finish) = the smallest LS of all tasks after it
+- LS (Latest Start) = LF - te
+- Slack = LS - ES (how late it can be without delaying the project)
+Forward pass (left -> right) gives ES and EF. Backward pass (right -> left, starting from
+the project end) gives LS and LF.
+
+OUR PROJECT (11 activities)
+A Requirement analysis -> B System design and C Database design (both need A) ->
+four modules in parallel: D Patient registration (needs B, C), E Doctor appointment
+(needs B, C), F Billing (needs C), G Pharmacy & lab (needs C) ->
+H Integration (needs all four) -> I Testing -> J Deployment and K Staff training (need I).
+
+CRITICAL PATH
+The longest path: A -> B -> D -> H -> I -> K = 6 + 8 + 9 + 5 + 7 + 4 = 39 days.
+These tasks have zero slack (shown in red). Others have spare time - Billing has 5 days.
+
+BONUS: CHANCE OF FINISHING ON TIME
+- Sum of variances on the critical path = 9.22, so sigma = sqrt(9.22) = 3.04 days.
+- Within 42 days? Z = (42 - 39) / 3.04 = 0.99 -> about 83.8% chance.
+PERT gives not just a deadline but the PROBABILITY of meeting it.
+
+HOW WE DID IT
+1. Listed 11 activities with predecessors and O, M, P estimates.
+2. Excel sheet with formulas for te, variance, ES, EF, LS, LF, slack, critical path and the
+   probability (change any O/M/P and everything updates).
+3. Drew the PERT network in Draw.io with all 6 values per box, critical path in red.
+4. Published the diagram as a link.
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I prepared a PERT chart for developing a Hospital Management System. I divided the project
+into 11 activities and gave each an optimistic, most likely and pessimistic estimate. I
+calculated the expected time with te = (O + 4M + P) / 6 and the variance with
+((P - O) / 6) squared. A forward pass gave the earliest start and finish times, and a backward
+pass gave the latest times, which gave each activity's slack. Activities with zero slack form
+the critical path A -> B -> D -> H -> I -> K, an expected duration of 39 days. The variance on
+the critical path is 9.22, so the standard deviation is about 3 days, and the probability of
+finishing within 42 days is about 84%."
+
+LIKELY VIVA QUESTIONS
+Q: Full form of PERT?  A: Program Evaluation and Review Technique.
+Q: Who developed it?   A: The US Navy in 1958, for the Polaris missile project.
+Q: Expected time formula?  A: te = (O + 4M + P) / 6.
+Q: Why is M multiplied by 4?
+A: PERT assumes a beta distribution where the most likely value is the most probable.
+Q: What is slack?  A: How long an activity can be delayed without delaying the project
+   (LS - ES).
+Q: Forward vs backward pass?  A: Forward gives ES and EF; backward gives LS and LF.
+Q: PERT vs CPM?
+A: PERT uses three estimates (probabilistic) - for uncertain projects like software and R&D.
+   CPM uses one fixed time (deterministic) - for well-known projects like construction.
+Q: What does variance tell you?  A: How uncertain or risky an activity's estimate is.

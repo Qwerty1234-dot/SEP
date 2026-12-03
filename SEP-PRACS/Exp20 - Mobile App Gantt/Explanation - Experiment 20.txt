@@ -1,0 +1,75 @@
+EXPERIMENT 20 - GANTT CHART WITH DEPENDENCIES AND MILESTONES (MOBILE APP DEVELOPMENT)
+Tool: MS Excel (Gantt Chart - Mobile Application Development.xlsx)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Prepare a complete Gantt chart for a Mobile Application Development project, with task
+DEPENDENCIES and MILESTONES. It builds on Experiment 6 and adds more milestones and a
+proper critical-path calculation.
+
+QUICK RECAP
+- Gantt chart = a project timetable drawn as bars (one row per task, bar = start to end).
+- Dependency = a task that must FINISH before another can START (finish-to-start).
+- Milestone (diamond) = an important checkpoint with ZERO duration.
+- Critical path = the longest chain of dependent tasks; it decides the project length.
+- Slack (float) = how many days a task can slip without delaying the project.
+
+OUR PROJECT (12 tasks + 4 milestones, 51 days: 4 Jan 2027 to 23 Feb 2027)
+ 1 Kick-off & requirement gathering (5)  -> 2 Market research & feasibility (3)
+ M1 Requirements signed off
+ 3 UI/UX design (7) and 4 Architecture & database design (5)   (in parallel)
+ M2 Design approved
+ 5 Backend & API (10), 6 Android app (12), 7 iOS app (12)      (in parallel)
+ 8 Integrate apps with backend (5)
+ M3 Feature complete (Beta)
+ 9 Testing (7) -> 10 Bug fixing (4) -> 11 App store submission & approval (5) ->
+ 12 Launch & marketing (3)
+ M4 App live on stores
+
+THE 4 MILESTONES (separate "Milestones" sheet with dates)
+ M1 11-Jan requirements signed off | M2 18-Jan design approved |
+ M3 04-Feb beta ready              | M4 23-Feb app live
+
+CRITICAL PATH = 51 DAYS
+1 -> 2 -> M1 -> 3 -> M2 -> 6 & 7 -> 8 -> M3 -> 9 -> 10 -> 11 -> 12 -> M4
+5 + 3 + 7 + 12 + 5 + 7 + 4 + 5 + 3 = 51 days.
+- Android and iOS (12 days each) are BOTH critical (a tie).
+- Backend (10 days) has 2 days of slack; Architecture (5 days, parallel with 7-day UI/UX)
+  has 2 days of slack. These are BLUE bars; critical tasks are ORANGE; the light-blue cells
+  after a blue bar show its slack.
+
+HOW THE EXCEL SHEET WORKS (what is new compared with Exp 6)
+- FORWARD PASS: Start = day after the latest predecessor ends; End = Start + Duration - 1.
+  A milestone sits on the day its predecessors finish.
+- BACKWARD PASS: Late End = earliest Late Start of the tasks that follow it (minus 1 day);
+  Late Start = Late End - Duration + 1. The last task's Late End is the project end date.
+- Slack = Late Start - Start. "Critical?" = Yes when slack is 0. All of this is FORMULAS:
+  change a duration (blue) or the start date (yellow) and the dates, slack, critical path and
+  bar colours all update.
+- "Bar Chart" sheet: the same plan as an Excel stacked bar chart (classic Excel Gantt).
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I created a Gantt chart in Excel for a mobile application development project with twelve
+activities and four milestones - requirements signed off, design approved, beta ready and app
+live. Dependencies are finish-to-start, and start and end dates are calculated with formulas in
+a forward pass. I also did a backward pass to calculate each task's late start, late end and
+slack, so the critical path is found automatically. UI/UX design, Android and iOS development,
+integration, testing, bug fixing, store submission and launch are on the critical path, giving
+51 days; backend development and architecture design each have two days of slack. Critical
+tasks are shown in orange, non-critical in blue with their slack shaded, and milestones as
+diamonds."
+
+LIKELY VIVA QUESTIONS
+Q: What is a milestone and why use them?  A: A zero-duration checkpoint marking a major
+   achievement; it helps track progress and report to the client.
+Q: What is the critical path here?  A: 1-2-M1-3-M2-6/7-8-M3-9-10-11-12-M4 = 51 days.
+Q: What is slack? Which tasks have it?  A: Days a task can be delayed without delaying the
+   project - Backend (2 days) and Architecture design (2 days).
+Q: Forward pass vs backward pass?  A: Forward gives earliest start/finish; backward (from the
+   project end) gives latest start/finish; slack = late start - early start.
+Q: Can two parallel tasks both be critical?  A: Yes - Android and iOS both take 12 days, so
+   delaying either delays the project.
+Q: What happens if Android takes 2 extra days?  A: It is critical, so the whole project ends
+   2 days later (try it - change its duration to 14).
+Q: Types of dependency?  A: Finish-to-Start (used here), Start-to-Start, Finish-to-Finish,
+   Start-to-Finish.

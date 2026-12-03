@@ -1,0 +1,83 @@
+EXPERIMENT 10 - SEQUENCE DIAGRAM (ONLINE BANKING SYSTEM)
+Tool: StarUML (Online Banking - Sequence Diagram.mdj, preview in Preview - Sequence Diagram.png)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Draw a Sequence Diagram for an Online Banking System that shows, step by step:
+login, balance enquiry and fund transfer.
+
+WHAT IS A SEQUENCE DIAGRAM?
+It shows WHO talks to WHOM, and in WHAT ORDER, to get one job done - like a comic strip of
+messages:
+- participants are lined up across the top,
+- time flows DOWNWARD (first message at the top, last at the bottom),
+- arrows between them are the messages they send.
+A use case diagram (Exp 9) says WHAT the system does; a sequence diagram says HOW it happens.
+
+THE SYMBOLS
+- Box at the top + dashed line down = Lifeline: one participant over time
+- Solid arrow = Call / request ("please do this")
+- Dashed arrow = Reply / return ("here's the answer")
+- Thin rectangle on a lifeline = Activation bar: busy working right now
+- Arrow looping back to the same lifeline = Self-message (e.g. checking a password)
+- Box labelled "alt" = Alternative: if/else, only ONE section happens
+- Box labelled "opt" = Optional: happens only IF the condition is true
+- Text in [square brackets] = Guard condition, e.g. [balance >= amount]
+
+OUR 5 PARTICIPANTS
+Customer, Web / Mobile UI (the app), Auth Server (checks ID, password, OTP),
+Banking Server (balances and transfers), Database (accounts and transactions).
+
+THE STORY IN 3 PARTS (31 numbered messages)
+Part 1 - Login (1-12):
+  Customer types ID and password -> app sends them to the Auth Server -> Auth Server gets the
+  user record from the Database -> checks the password itself (self-message verifyPassword()).
+  alt box:
+   [valid password]: OTP sent -> customer enters it -> verified -> session token -> dashboard
+   [invalid password]: "Invalid credentials"
+Part 2 - Balance enquiry (13-18), inside an opt box (only if the customer clicks Check
+  Balance): Customer -> App -> Banking Server -> Database fetches the balance -> passed back
+  -> shown on screen.
+Part 3 - Fund transfer (19-31):
+  Customer enters receiver, amount and PIN -> app -> Banking Server validates the PIN
+  (self-message) and gets the balance from the Database.
+  alt box:
+   [balance >= amount]: debit sender -> credit receiver -> save transaction -> transaction ID
+                        -> "Transfer successful"
+   [balance < amount]: "Insufficient funds"
+
+HOW WE DID IT
+1. Built the diagram as a StarUML project file (.mdj), since the sheet asks for StarUML.
+2. 5 lifelines, 31 numbered messages, activation bars, 2 self-messages, two alt boxes and one
+   opt box.
+3. Made a PNG preview to check the layout.
+4. TO FINISH: install StarUML (staruml.io), File -> Open the .mdj, check it against the
+   preview, then File -> Export Diagram As -> PNG for your file.
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I created a sequence diagram for an Online Banking System in StarUML with five lifelines:
+Customer, Web/Mobile UI, Auth Server, Banking Server and Database. It covers three scenarios.
+In login, the credentials go to the Auth Server, which fetches the user from the database and
+verifies the password; an alt fragment shows the valid path with OTP verification and a
+session token, and the invalid path with an error. Balance enquiry is inside an opt fragment,
+where the Banking Server fetches the balance and returns it. In fund transfer, the Banking
+Server validates the PIN and checks the balance; an alt fragment shows that if the balance is
+enough the sender is debited, the receiver credited and the transaction saved, otherwise
+'Insufficient funds' is shown. Solid arrows are requests, dashed arrows are replies, and
+messages are numbered in time order."
+
+LIKELY VIVA QUESTIONS
+Q: What does a sequence diagram show?
+A: How objects interact through messages, in time order, for one scenario.
+Q: What is a lifeline?  A: A participant shown as a box with a dashed vertical line.
+Q: What is an activation bar?  A: A thin rectangle showing when the object is busy.
+Q: Synchronous vs reply message?
+A: Synchronous call (solid arrow, filled head): the sender waits for a response.
+   Reply (dashed arrow): the returned result.
+Q: What is a self-message?  A: An object calling its own method (verifyPassword()).
+Q: alt vs opt?
+A: alt = if/else, exactly one of two or more paths runs. opt = a single optional path that
+   runs only if its condition is true.
+Q: Other combined fragments?  A: loop (repeat), par (parallel), break (exit), ref (reference).
+Q: What is a guard condition?
+A: The condition in square brackets that decides which path runs, e.g. [balance >= amount].

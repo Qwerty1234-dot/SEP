@@ -1,0 +1,79 @@
+EXPERIMENT 12 - BOUNDARY VALUE TEST CASES (MARKS 0 TO 100)
+Tool: MS Excel (Boundary Value Test Cases - Marks 0 to 100.xlsx)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Make Boundary Value test cases for a program that accepts marks between 0 and 100.
+
+WHAT IS BOUNDARY VALUE ANALYSIS (BVA)?
+A testing technique based on one observation: MOST BUGS HIDE AT THE EDGES OF A RANGE, not in
+the middle. Programmers often make tiny off-by-one mistakes, like writing < instead of <=.
+
+Example - rule is "marks 0 to 100", but the programmer writes:
+   if (marks > 0 && marks < 100)     // WRONG
+instead of
+   if (marks >= 0 && marks <= 100)   // CORRECT
+Testing 50 works either way, so the bug stays hidden. Testing 0 or 100 exposes it
+immediately. That is why BVA tests the edges.
+Analogy: a ride says "height 120 cm to 190 cm". To check the gate you test exactly 120,
+119 (just too short), 190 and 191 (just too tall). Testing 160 tells you almost nothing.
+
+THE VALUES WE TEST (min = 0, max = 100)
+   Invalid |                 Valid                  | Invalid
+     -1    |  0   1  ......  50  ......  99   100   |  101
+   min-1   | min min+1     nominal    max-1   max   | max+1
+
+- min-1   = -1  -> Rejected  (just outside the lower edge)
+- min     =  0  -> Accepted  (exactly on the lower edge)
+- min+1   =  1  -> Accepted  (just inside the lower edge)
+- nominal = 50  -> Accepted  (a normal value in the middle)
+- max-1   = 99  -> Accepted  (just inside the upper edge)
+- max     = 100 -> Accepted  (exactly on the upper edge)
+- max+1   = 101 -> Rejected  (just outside the upper edge)
+
+NORMAL vs ROBUST BVA
+- Normal BVA tests only the valid values (min, min+1, nominal, max-1, max).
+  Formula 4n + 1, where n = number of inputs. One input -> 4(1)+1 = 5 test cases.
+- Robust BVA also tests the invalid values just outside (min-1, max+1) to check the program
+  rejects them. Formula 6n + 1 -> 6(1)+1 = 7 test cases.
+We used ROBUST BVA: 7 test cases, TC01 to TC07.
+
+THE EXCEL FILE
+1. Requirements - the rule (marks 0 to 100) and BVA theory.
+2. Boundary Values - Min and Max are yellow input cells; all 7 boundary values are formulas,
+   plus a colour-coded number line.
+3. Test Cases - one row per boundary point; Expected Result ("Accepted" / "Rejected") by
+   formula; Actual Result left blank to fill in when you run the program; Status shows
+   Pass/Fail automatically.
+4. Summary - normal vs robust counts, accepted vs rejected, and a comparison with Exp 11.
+
+BVA vs EQUIVALENCE CLASSES (EXP 11)
+- Equivalence classes pick values from the MIDDLE of each group (50 valid; -20, 150 invalid).
+- BVA picks values at the EDGES of the groups (-1, 0, 1, 99, 100, 101).
+- ECP catches wrong handling of whole groups; BVA catches off-by-one mistakes (< vs <=).
+They are usually used TOGETHER: ECP finds the groups, BVA tests their edges.
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I prepared boundary value test cases in Excel for a program that accepts marks from 0 to
+100. BVA is based on the idea that errors are most likely at the edges of input ranges. I
+identified seven boundary points - min-1, min, min+1, nominal, max-1, max and max+1 - which
+gives -1, 0, 1, 50, 99, 100 and 101. Normal BVA uses the five valid values, 4n + 1 test
+cases. I used robust BVA, which also tests the invalid values just outside the range, giving
+6n + 1 = 7 test cases. Values 0 to 100 should be accepted and -1 and 101 rejected. The
+expected results are calculated by formula, so changing min or max updates every test case."
+
+LIKELY VIVA QUESTIONS
+Q: What is Boundary Value Analysis?
+A: A black-box technique that tests values at, just inside and just outside the boundaries of
+   input ranges.
+Q: Why focus on boundaries?
+A: Off-by-one errors in conditions (< instead of <=) only show up at the edges.
+Q: Normal BVA formula?  A: 4n + 1 test cases (n = number of input variables).
+Q: Robust BVA formula?  A: 6n + 1 - adds min-1 and max+1 for each variable.
+Q: What is the nominal value?  A: A normal value from the middle of the range (here 50).
+Q: Black-box or white-box?  A: Black-box - based only on the requirements, not the code.
+Q: How are BVA and equivalence partitioning related?
+A: ECP divides inputs into groups; BVA tests the edges of those groups. Used together.
+Q: Worst-case BVA?
+A: For several inputs, test all combinations of boundary values: 5^n (normal) or 7^n
+   (robust). Not needed here because we have only one input.

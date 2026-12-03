@@ -1,0 +1,89 @@
+EXPERIMENT 6 - GANTT CHART (COLLEGE EVENT MANAGEMENT SYSTEM)
+Tool: MS Excel (file: Gantt Chart - College Event Management System.xlsx)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Make a Gantt chart for building a College Event Management System, with at least 8
+activities, each with a duration and dependencies.
+
+WHAT IS A GANTT CHART?
+A project timetable drawn as bars.
+- Each row is one task.
+- Each bar shows when the task starts and ends.
+- A longer bar means the task takes more days.
+It answers: WHAT needs to be done, WHEN, for HOW LONG, and in WHAT ORDER.
+Think of it like a school timetable, but for a whole project spread over weeks.
+
+KEY TERMS
+- Activity / Task: one piece of work ("Testing")
+- Duration: how many days it takes (Testing = 5 days)
+- Dependency (predecessor): a task that must FINISH before this one can START
+  (Testing cannot start until Integration is done)
+- Milestone (diamond): an important checkpoint that takes 0 days
+  ("Design approved", "Project complete")
+- Critical path: the longest chain of dependent tasks; it decides the total project time
+- Slack (float): spare days a task has; it can be late by that much without delaying the
+  project
+
+OUR PROJECT, STEP BY STEP
+1. Requirement gathering (5 days)
+2. Feasibility study (3 days)
+3. System design (6 days)  -> Milestone: design approved
+4. Three modules built AT THE SAME TIME (in parallel):
+   Event registration (8 days), Venue & schedule (6 days), Payment & ticketing (7 days)
+5. Integration (4 days) - can only start when ALL THREE modules are finished
+6. Testing (5 days)
+7. Deployment (2 days)
+8. User training & handover (3 days)  -> Milestone: project complete
+Total: 36 days (7 Dec 2026 to 11 Jan 2027).
+
+WHY IS THE CRITICAL PATH 36 DAYS?
+Longest chain: 5 + 3 + 6 + 8 + 4 + 5 + 2 + 3 = 36 days.
+The three modules run in parallel, so only the LONGEST one counts (Registration, 8 days).
+- Venue (6 days) finishes 2 days early -> 2 days of slack.
+- Payment (7 days) finishes 1 day early -> 1 day of slack.
+Those two bars are BLUE (not critical); every other bar is ORANGE (critical). If any orange
+task is late, the whole project is late.
+
+HOW THE EXCEL SHEET WORKS
+- Start date of each task = the day after its predecessor ends ("finish-to-start").
+- End date = Start + Duration - 1.
+- With several predecessors (Integration), it starts after the LATEST one ends.
+- These are all formulas: change one duration (blue) or the start date (yellow) and every
+  date after it moves automatically.
+- The coloured bars use conditional formatting: a cell turns coloured if its date falls
+  between the task's start and end.
+- Sheet 2 shows the same schedule as an Excel stacked bar chart, the traditional Gantt
+  method in Excel.
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I created a Gantt chart in Excel for developing a College Event Management System. I broke
+the project into 10 activities and 2 milestones, from requirement gathering to user training.
+Each activity has a duration and its predecessors, using finish-to-start dependencies - for
+example, Integration can only start after all three modules are complete. Start and end dates
+are calculated with formulas, so the schedule updates automatically. The three development
+modules run in parallel; the longest, Event Registration at 8 days, is on the critical path,
+while Venue and Payment have 2 and 1 days of slack. The critical path gives a total project
+duration of 36 days, shown with orange bars."
+
+LIKELY VIVA QUESTIONS
+Q: What is a Gantt chart?
+A: A bar chart showing project tasks against time: when each starts, ends and how long it
+   takes.
+Q: Who invented it?
+A: Henry Gantt, around 1910-1915.
+Q: Types of dependency?
+A: Finish-to-Start (most common, the one we used), Start-to-Start, Finish-to-Finish,
+   Start-to-Finish.
+Q: What is a milestone?
+A: A zero-duration checkpoint marking an important achievement.
+Q: What is the critical path?
+A: The longest path of dependent tasks; it gives the minimum project time. Its tasks have
+   zero slack.
+Q: Gantt chart vs PERT chart?
+A: Gantt = bars on a timeline, good for tracking progress. PERT = network diagram with
+   optimistic / likely / pessimistic estimates, good for planning uncertain projects
+   (that is Experiment 7).
+Q: Advantages / limitations?
+A: Easy to understand, shows parallel tasks and deadlines. Gets messy for very large
+   projects, and dependencies are not as clear as in a network diagram.

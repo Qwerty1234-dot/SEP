@@ -1,0 +1,81 @@
+EXPERIMENT 1 - FLOWCHART AND PSEUDOCODE (STUDENT RESULT PROCESSING SYSTEM)
+Tools: Draw.io (Student Result Processing - Flowchart.drawio, link in link.txt)
+       MS Word (Pseudocode - Student Result Processing.docx)
+       Flowgorithm (Student Result Processing.fprg - runs on Windows)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Draw a flowchart and write pseudocode for a program that processes a student's result:
+read the marks of 5 subjects, check them, calculate total and percentage, decide PASS or
+FAIL, and give a grade.
+
+TWO KEY IDEAS
+1. Flowchart = a PICTURE of the program's steps, using standard shapes:
+   - Oval: START / STOP
+   - Parallelogram: Input or Output (Input marks[i], Output grade)
+   - Rectangle: a calculation (total <- total + marks[i])
+   - Diamond: a yes/no question (Is marks[i] < 40 ?)
+   - Arrows: the order of steps; an arrow going BACK UP makes a LOOP
+2. Pseudocode = the SAME steps written in simple English-like code (INPUT, IF, FOR,
+   OUTPUT). Not a real language, but easy to turn into one.
+   "total <- total + marks[i]" means "add this subject's marks to the total".
+
+THE RULES WE USED
+- 5 subjects, marks 0 to 100 each (anything else -> "Invalid marks, re-enter")
+- Pass mark is 40 in EVERY subject
+- percentage = total / 5
+- If ANY subject is below 40 -> grade F, result FAIL
+- Otherwise PASS, and the grade comes from the percentage:
+  >= 90 A+   >= 80 A   >= 70 B   >= 60 C   >= 50 D   otherwise E
+
+HOW THE FLOWCHART WORKS (step by step)
+1. START, input name and roll number.
+2. Set total = 0, fail = false, i = 1.
+3. LOOP while i <= 5:
+   - input marks of subject i
+   - VALIDATION: if not between 0 and 100, show an error and ask again (arrow back up)
+   - add the marks to total
+   - if marks < 40, set fail = true (remember that the student failed a subject)
+   - i = i + 1, go back to the loop question
+4. After 5 subjects: percentage = total / 5.
+5. Is fail = true? Yes -> grade F, FAIL. No -> PASS, then a CHAIN OF DIAMONDS picks the
+   grade (>= 90? >= 80? >= 70? ...). The first "Yes" gives the grade.
+6. Output everything, STOP.
+
+WORKED EXAMPLES (in the Word file)
+- Riya: 85, 92, 78, 88, 90 -> total 433, 86.6% -> PASS, grade A
+- Arjun: 95, 91, 98, 92, 94 -> total 470, 94% -> PASS, grade A+
+- Kabir: 55, 62, 48, 70, 65 -> total 300, 60% -> PASS, grade C
+- Neha: 75, 35, 80, 90, 85 -> total 365, 73% -> FAIL (35 in one subject), grade F
+Neha shows the important rule: a good percentage still FAILS if one subject is below 40.
+
+WHAT WE MADE
+1. Draw.io flowchart with a rules box and a worked example (link in link.txt).
+2. Word file: aim, theory, symbols table, rules, step-by-step algorithm, pseudocode,
+   4 dry runs and result. (Fill in name / roll no / date.)
+3. Flowgorithm file you can RUN on Windows: it asks for name, roll number and 5 marks and
+   prints the result. Try Riya's marks - it should print 86.6 and grade A.
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I designed a flowchart and pseudocode for a Student Result Processing System. The program
+reads the student's name, roll number and the marks of five subjects inside a loop. Each mark
+is validated to be between 0 and 100, added to the total, and checked against the pass mark of
+40 - if any subject is below 40 a fail flag is set. After the loop, the percentage is total
+divided by 5. If the fail flag is set the result is FAIL with grade F; otherwise the result is
+PASS and a chain of decisions assigns the grade - A+ for 90 and above, A for 80, B for 70, C
+for 60, D for 50, and E otherwise. I tested it with four students, including one who fails a
+single subject despite a 73% average."
+
+LIKELY VIVA QUESTIONS
+Q: What is a flowchart?  A: A diagram of an algorithm's steps using standard symbols.
+Q: What is pseudocode?  A: An informal, English-like description of an algorithm, not tied to
+   any programming language.
+Q: Flowchart vs pseudocode?  A: Same logic - a flowchart is visual, pseudocode is text.
+Q: Which symbol is used for a decision?  A: The diamond; it has two exits, Yes and No.
+Q: How is a loop shown in a flowchart?  A: An arrow going back to an earlier step (here, the
+   "Is i <= 5 ?" question).
+Q: Why use a fail flag?  A: To remember that ANY subject was below 40, even though we only
+   decide the result after all 5 subjects are entered.
+Q: Why validate marks?  A: So wrong input (like 105 or -5) does not give a wrong result.
+Q: Why check "fail" before the grade chain?  A: A student who failed a subject must get F,
+   whatever their percentage.

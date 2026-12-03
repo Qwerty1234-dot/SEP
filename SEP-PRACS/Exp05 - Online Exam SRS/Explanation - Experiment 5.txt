@@ -1,0 +1,86 @@
+EXPERIMENT 5 - IEEE SRS DOCUMENT (ONLINE EXAMINATION SYSTEM)
+Tool: MS Word (file: SRS - Online Examination System.docx)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Write an SRS document for an Online Examination System, following the IEEE standard
+format, with both functional and non-functional requirements.
+
+WHAT IS AN SRS?
+SRS = Software Requirements Specification. A document written BEFORE any coding starts that
+clearly says what the software must do. Like an architect's plan before building a house:
+- the client checks "yes, this is what we want",
+- the developers use it to know what to build,
+- the testers use it to check the finished software does everything it promised.
+"IEEE standard" means we follow a fixed, internationally accepted layout (IEEE 830), so
+every SRS has the same sections in the same order.
+
+THE TWO KINDS OF REQUIREMENTS (most important)
+- Functional = WHAT the system does (features).
+  Example: "The system shall auto-submit the exam when the timer ends."
+- Non-functional = HOW WELL it does it (qualities: speed, security, reliability).
+  Example: "The system shall support 500 students at the same time."
+Easy trick: if you can click it or use it, it is functional. If it describes speed, safety,
+reliability or ease of use, it is non-functional.
+
+THE SECTIONS OF OUR SRS
+1. Introduction - purpose, scope (what the system does and does NOT do), definitions,
+   references (IEEE standards), overview.
+2. Overall Description - product perspective (web app: browser -> server -> database),
+   product functions, user classes (Admin, Examiner, Student), operating environment,
+   constraints (e.g. always HTTPS), assumptions (e.g. students have internet).
+3. External Interfaces - screens (login, exam screen with timer, result page), hardware,
+   links to email/SMS service and database.
+4. Functional Requirements FR-1 to FR-31, grouped into modules:
+   Login (register, login, reset password, lock after 5 wrong tries),
+   Admin (add/remove users, import students from Excel),
+   Question Bank (MCQ, true/false, short answer, tagged by topic and difficulty),
+   Exam Creation (duration, marks, random questions, negative marking, scheduling),
+   Taking the Exam (timer, auto-save every 30 s, auto-submit, resume after disconnect,
+   warn on tab switching),
+   Evaluation (auto-grade MCQs, teachers grade written answers, publish results),
+   Reports (statistics, export to PDF/Excel, email reminders).
+5. Non-Functional Requirements NFR-1 to NFR-16:
+   Performance (500 students at once, pages under 2 s), Security (hashed passwords, HTTPS,
+   questions hidden until start), Reliability (99.9% uptime during exams, no answers lost,
+   daily backups), Usability, Maintainability, Portability, Scalability.
+6. Other Requirements - database tables, privacy laws, business rules (one attempt per exam).
+Appendix - TBD list (things not decided yet, e.g. which SMS provider).
+
+HOW REQUIREMENTS ARE WRITTEN (IEEE STYLE)
+- Each starts with "The system shall..." ("shall" = compulsory).
+- Each has a unique ID (FR-1, NFR-1) so testers can refer to it.
+- Each has a priority: High (must have), Medium (should have), Low (nice to have).
+- A good requirement is clear, testable and has exactly one meaning.
+  "Fast" is bad; "loads within 2 seconds" is good.
+
+BEFORE SUBMITTING
+Fill in Prepared by / Roll No. / Institution on the title page. When Word asks
+"update the fields?", click Yes so the table of contents gets its page numbers.
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I prepared a Software Requirements Specification for an Online Examination System using the
+IEEE 830 format in MS Word. It has six sections: Introduction, Overall Description, External
+Interfaces, Functional Requirements, Non-Functional Requirements and Other Requirements. I
+identified three user classes - Admin, Examiner and Student. I wrote 31 functional
+requirements grouped into modules such as login, question bank, exam scheduling, exam attempt
+and evaluation - for example, the system shall auto-submit the exam when the timer ends. I
+also wrote 16 non-functional requirements covering performance, security, reliability and
+usability - for example, the system shall support 500 concurrent students, and passwords
+shall be stored as hashes. Each requirement has a unique ID and a priority so it can be
+traced and tested."
+
+LIKELY VIVA QUESTIONS
+Q: What is an SRS and why is it needed?
+A: A document describing what the software must do, written before development. It avoids
+   misunderstandings, works as a contract and is the basis for design and testing.
+Q: Functional vs non-functional?
+A: Functional = what the system does. Non-functional = how well it does it.
+Q: Which IEEE standard?
+A: IEEE 830-1998, now replaced by ISO/IEC/IEEE 29148.
+Q: Characteristics of a good SRS?
+A: Correct, unambiguous, complete, consistent, verifiable (testable), modifiable, traceable.
+Q: Why "shall"?
+A: It marks a requirement as mandatory. "Should" = recommended, "may" = optional.
+Q: Who uses the SRS?
+A: Clients, project managers, developers, testers and maintainers.

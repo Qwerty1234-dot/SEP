@@ -1,0 +1,74 @@
+EXPERIMENT 18 - FLOWCHART AND PROGRAM (SHOPPING CART SYSTEM)
+Tools: Draw.io (Shopping Cart - Flowchart.drawio, 2 pages, link in link.txt)
+       Python (shopping_cart.py, test_shopping_cart.py)
+Files: sample_run.txt (a real run of the program), test_output.txt (8 tests, all passed)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Draw a flowchart and write a working program for a Shopping Cart that applies a DISCOUNT
+and calculates the final BILL.
+
+THE BILL RULES
+- Subtotal = sum of (price x quantity) for every item
+- Discount slab on the subtotal:
+     5000 or more -> 15%     2000 or more -> 10%     1000 or more -> 5%     below -> 0%
+- GST = 18% of the amount after discount
+- Delivery = Rs 50 if the amount after discount is below Rs 500, otherwise free
+- Final bill = amount after discount + GST + delivery
+
+PAGE 1 OF THE FLOWCHART: MAIN MENU (a loop)
+START -> empty cart -> show menu (1 Add item, 2 View cart, 3 Checkout, 4 Exit) ->
+input choice -> a chain of diamonds:
+- 1: input name, price, quantity -> VALIDATE (price > 0 and quantity >= 1) ->
+     add to cart, or show "Invalid item"
+- 2: show all cart items
+- 3: if the cart is empty show "Cart is empty", otherwise call CalculateBill() ->
+     print bill -> STOP
+- 4: STOP
+- anything else: "Invalid choice"
+Every option except Checkout and Exit goes BACK to the menu - that is the loop.
+
+PAGE 2: THE CalculateBill() MODULE
+subtotal -> diamonds for the discount slabs (>= 5000? >= 2000? >= 1000?) -> rate ->
+discount -> amount after discount -> GST -> diamond "< 500?" for delivery -> total -> RETURN.
+It is drawn as a separate module (purple double-sided box on page 1) - modular design,
+like Experiment 8.
+
+WORKED EXAMPLE (the real sample run)
+Shirt 799 x 2 = 1598, Shoes 1499 x 1 = 1499
+subtotal 3097 -> 10% slab -> discount 309.70 -> after discount 2787.30
+GST 18% = 501.71, delivery 0 (above 500)  -> TOTAL Rs 3289.01
+The sample run also shows validation working: Socks at price -50 was rejected with
+"Invalid item: Price must be greater than 0", and choice 5 gave "Invalid choice".
+
+THE PROGRAM (shopping_cart.py)
+Small functions, one job each: add_item() (with validation), calc_subtotal(),
+discount_rate() (the slab if/elif chain), calc_bill() (all the numbers), format_bill()
+(prints the bill), main() (the menu loop). The 8 unit tests check every discount slab, the
+slab edges (999.99 / 1000 / 2000 / 5000), delivery charge, invalid items and an empty cart.
+
+HOW TO RUN IT (VS Code terminal, inside this folder)
+   python3 shopping_cart.py                    (interactive shopping cart)
+   python3 -m unittest -v test_shopping_cart   (runs the 8 tests)
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I designed a flowchart and wrote a Python program for a shopping cart. The main flowchart is
+a menu loop with options to add an item, view the cart, check out or exit. Adding an item
+validates that the price is positive and the quantity at least one. Checkout calls a separate
+CalculateBill module, which finds the subtotal, applies a slab discount of 15, 10 or 5 percent
+depending on the subtotal, adds 18% GST on the discounted amount, and adds a Rs 50 delivery
+charge only for orders below Rs 500. For example, a subtotal of 3097 gets 10% off, giving a
+final bill of Rs 3289.01. I tested the program with eight unit tests covering every slab, the
+slab boundaries and invalid input, and all passed."
+
+LIKELY VIVA QUESTIONS
+Q: Why is there a loop in the main flowchart?  A: So the user can add many items and view the
+   cart before checking out; the menu repeats until Checkout or Exit.
+Q: How is the discount chosen?  A: A chain of decisions checks the highest slab first
+   (>= 5000), then 2000, then 1000; the first true condition sets the rate.
+Q: Why check the highest slab first?  A: Because 6000 is also >= 1000; checking from the top
+   gives the correct (largest) slab.
+Q: Is GST applied before or after the discount?  A: After - on the discounted amount.
+Q: What happens at exactly 1000?  A: It gets 5% (">= 1000"), tested in test_06.
+Q: What validation does the program do?  A: Price > 0, quantity a whole number >= 1, item
+   name not empty, cart not empty at checkout, menu choice 1-4.

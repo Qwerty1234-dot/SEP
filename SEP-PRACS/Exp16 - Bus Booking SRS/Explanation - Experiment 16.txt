@@ -1,0 +1,77 @@
+EXPERIMENT 16 - IEEE SRS DOCUMENT (ONLINE BUS TICKET BOOKING SYSTEM)
+Tool: MS Word (SRS - Online Bus Ticket Booking System.docx, 10 pages)
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Prepare an SRS (Software Requirements Specification) for an Online Bus Ticket Booking System
+using the IEEE document structure. It is the same idea as Experiment 5, for a different
+system.
+
+QUICK RECAP: WHAT IS AN SRS?
+A document written BEFORE coding that says exactly WHAT the software must do and HOW WELL.
+The client approves it, developers build from it, testers test against it. "IEEE structure"
+means the standard section layout from IEEE 830 (now ISO/IEC/IEEE 29148).
+- Functional requirement = WHAT the system does
+  e.g. "The system shall hold the selected seats for 10 minutes during payment."
+- Non-functional requirement = HOW WELL it does it
+  e.g. "Search results shall be displayed within 3 seconds."
+
+THE SECTIONS OF OUR SRS
+1. Introduction - purpose, conventions (FR-/NFR- IDs, "shall", priorities), audience,
+   scope (and what is OUT of scope: GPS tracking, hotel bundles), definitions (PNR, trip,
+   seat hold, operator ...), references, overview.
+2. Overall Description - product perspective (web app + database + payment gateway +
+   SMS/email), product functions, 3 user classes (Passenger, Bus Operator, Admin),
+   environment, constraints (HTTPS, no card data stored, no double booking), assumptions.
+3. External Interfaces - screens (search, results, SEAT LAYOUT, payment, e-ticket),
+   hardware, software (payment gateway, SMS/email, database), communications (HTTPS).
+4. Functional Requirements FR-1 to FR-31 in 8 modules:
+   Registration & login | Search buses (filters, hide past trips) | Seat selection
+   (1-6 seats, 10-minute seat hold, NO DOUBLE BOOKING, boarding/dropping points) |
+   Booking & payment (traveller details, fare + coupon, card/UPI, PNR on success, release
+   seats on failure) | E-ticket & notifications | Cancellation & refund (policy-based refund,
+   seats freed immediately) | Operator functions (buses, routes, trips, passenger chart) |
+   Admin functions (approve operators, coupons, reports).
+5. Non-Functional Requirements NFR-1 to NFR-15:
+   Performance (search under 3 s, 2,000 users at peak), Security (hashed passwords, no card
+   storage, role-based access, SQL-injection/XSS protection), Reliability (99.5% uptime, a
+   seat is NEVER sold twice, daily backups), Usability (book in under 3 minutes, mobile
+   screens), Maintainability, Portability, Scalability.
+6. Other Requirements - database entities, legal (data protection), business rules
+   (max 6 seats, booking closes 30 min before departure, refund slabs 90% / 50% / 0%,
+   ladies seats).
+Appendix - TBD list (payment gateway choice, GPS tracking, reward points).
+
+WHAT IS SPECIAL ABOUT A BUS BOOKING SYSTEM?
+The trickiest requirement is preventing two people from booking the SAME SEAT at the same
+time. The SRS handles it with a temporary SEAT HOLD (FR-11), a no-double-booking rule (FR-12)
+and database transactions (NFR-9, section 6.1).
+
+BEFORE SUBMITTING
+Fill in Prepared by / Roll No. / Institution on the title page. When Word asks
+"update the fields?", click Yes so the table of contents gets its page numbers.
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I prepared an IEEE-format SRS for an Online Bus Ticket Booking System. It identifies three
+user classes - passengers, bus operators and administrators - and contains 31 functional
+requirements in eight modules: registration, search, seat selection, booking and payment,
+e-tickets, cancellation and refund, operator functions and admin functions. Important ones
+are the 10-minute seat hold during payment and the rule that a seat can never be booked twice.
+It also has 15 non-functional requirements for performance, security, reliability, usability
+and scalability, such as search results within 3 seconds and 99.5% availability. Business
+rules like the 6-seat limit and the refund policy are listed separately."
+
+LIKELY VIVA QUESTIONS
+Q: What is an SRS?  A: A document specifying what the software must do, written before
+   development; it acts as a contract and the basis for design and testing.
+Q: Functional vs non-functional?  A: What the system does vs how well it does it.
+Q: Give one functional and one non-functional requirement from your SRS.
+A: FR-17 - on successful payment the system shall generate a PNR. NFR-1 - search results
+   within 3 seconds.
+Q: How do you prevent double booking?  A: Seat hold during payment plus database
+   transactions so only one booking can take a seat.
+Q: What is a business rule?  A: A rule of the organisation that the system must follow, e.g.
+   maximum 6 seats per booking, refund slabs.
+Q: Characteristics of a good SRS?  A: Correct, unambiguous, complete, consistent, verifiable,
+   modifiable, traceable.
+Q: Which IEEE standard?  A: IEEE 830-1998, replaced by ISO/IEC/IEEE 29148.
