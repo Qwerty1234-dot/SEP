@@ -1,5 +1,7 @@
 EXPERIMENT 10 - SEQUENCE DIAGRAM (ONLINE BANKING SYSTEM)
 Tool: StarUML (Online Banking - Sequence Diagram.mdj, preview in Preview - Sequence Diagram.png)
+Also as Draw.io: Online Banking - Sequence Diagram.drawio (same diagram, link in link.txt) -
+open it at app.diagrams.net (File -> Open from -> Device) if you don't have StarUML.
 =====================================================================================
 
 WHAT THE EXPERIMENT ASKS
