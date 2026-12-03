@@ -1,0 +1,83 @@
+EXPERIMENT 15 - SCRUM BOARD (LIBRARY MANAGEMENT APPLICATION)
+Tool: Jira (links in "Jira link.txt", picture in "Scrum Board screenshot.jpg")
+=====================================================================================
+
+WHAT THE EXPERIMENT ASKS
+Create a Scrum board with three columns - TO DO, IN PROGRESS and DONE - and allocate tasks
+for building a Library Management Application.
+
+WHAT IS A SCRUM BOARD?
+A board that shows ALL the work of the current sprint as cards in columns. Each card is one
+task; it moves from left to right as work progresses:
+   TO DO  ->  IN PROGRESS  ->  DONE
+   (not started)  (someone is working on it)  (finished)
+Anyone can look at it and instantly see what is happening - that is called TRANSPARENCY.
+It is like a sticky-note board on the office wall, but online.
+(Experiment 2 was about the BACKLOG - the list of work. This one is about the BOARD - tracking
+that work while the sprint runs.)
+
+KEY TERMS
+- Sprint: a fixed time-box (ours is 2 weeks: 4 Dec - 18 Dec 2026) in which the team finishes
+  the selected tasks.
+- Sprint goal: one sentence saying what the sprint should achieve.
+  Ours: "Deliver core library features: login, catalogue search, issue/return of books and
+  fines."
+- Task allocation: deciding WHO does each task - here by team role.
+- Daily Scrum (stand-up): a 15-minute daily meeting where the team looks at the board -
+  what I did yesterday, what I will do today, anything blocking me.
+
+OUR 10 TASKS AND WHO THEY ARE ALLOCATED TO
+ LMA-1  [Team Lead]    Gather library requirements from librarian          DONE
+ LMA-2  [UI Designer]  Design UI screens and wireframes                    DONE
+ LMA-3  [Backend Dev]  Design database schema for books, members, loans    DONE
+ LMA-4  [Backend Dev]  Build member registration and login                 IN PROGRESS
+ LMA-5  [Frontend Dev] Build book catalogue and search screen              IN PROGRESS
+ LMA-6  [Backend Dev]  Build issue and return book module                  IN PROGRESS
+ LMA-7  [Backend Dev]  Calculate fines for late returns                    TO DO
+ LMA-8  [Tester]       Write test cases for issue and return module        TO DO
+ LMA-9  [Tester]       Test catalogue search and login                     TO DO
+ LMA-10 [Team Lead]    Prepare user manual and sprint demo                 TO DO
+Team roles: Team Lead, UI Designer, Backend Developer, Frontend Developer, Tester.
+(The role is written at the start of each card. In a real team you would also set the
+Jira "Assignee" field to each person once they are invited to the site.)
+
+The board shows a realistic mid-sprint picture: planning and design are finished, the main
+features are being built, and testing and documentation are waiting - work flows in a
+logical order.
+
+HOW WE DID IT IN JIRA
+1. Create space -> Software development -> Scrum -> named "Library Management App"
+   (key LMA), team-managed.
+2. On the Backlog page, typed the 10 tasks into Sprint 1, each starting with the role it is
+   allocated to.
+3. Clicked "Start sprint": 2 weeks, added the sprint goal. Jira then opens the BOARD with
+   the three columns To Do / In Progress / Done.
+4. Moved tasks by changing their status (or by dragging cards): LMA-1 to 3 -> Done,
+   LMA-4 to 6 -> In Progress, the rest stay in To Do.
+
+HOW TO EXPLAIN IT TO YOUR PROFESSOR
+"I created a Scrum board in Jira for a Library Management Application. I created a Scrum
+project, added ten tasks to Sprint 1 and allocated each to a team role - team lead, UI
+designer, backend developer, frontend developer and tester. I started a two-week sprint with
+the goal of delivering login, catalogue search, book issue and return, and fines. The board
+has three columns: To Do, In Progress and Done. It shows the sprint in progress - requirements,
+UI design and database design are done; registration and login, catalogue search and the
+issue/return module are in progress; and fines, testing and the user manual are still to do.
+The board gives the whole team a clear view of progress and is used in the daily stand-up."
+
+LIKELY VIVA QUESTIONS
+Q: What is a Scrum board?  A: A visual board showing the sprint's tasks in columns by status -
+   To Do, In Progress, Done.
+Q: Scrum board vs Kanban board?  A: A Scrum board is reset every sprint and holds only that
+   sprint's work. A Kanban board is continuous, with no sprints, and often limits how many
+   tasks can be in progress at once (WIP limit).
+Q: What is the Definition of Done?  A: An agreed checklist a task must meet before it can move
+   to Done - e.g. coded, tested, reviewed.
+Q: What happens at the end of the sprint?  A: Sprint Review (show the finished work to
+   stakeholders) and Sprint Retrospective (team discusses how to improve). Unfinished tasks go
+   back to the backlog or into the next sprint.
+Q: What is a burndown chart?  A: A graph of remaining work against days in the sprint; it
+   should slope down to zero by the sprint's end.
+Q: Who updates the board?  A: The development team, every time a task's status changes.
+Q: Why allocate tasks by role?  A: So each person knows their responsibilities, and work is
+   matched to skills (testers test, developers build).

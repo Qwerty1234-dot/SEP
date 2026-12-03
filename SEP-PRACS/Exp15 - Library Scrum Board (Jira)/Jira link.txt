@@ -1,0 +1,17 @@
+Experiment 15 - Scrum Board for a Library Management Application
+
+This experiment was done directly in Jira. Open the board here (log in with your Atlassian account):
+Board:   https://wisionlab64.atlassian.net/jira/software/projects/LMA/boards/3
+Backlog: https://wisionlab64.atlassian.net/jira/software/projects/LMA/boards/3/backlog
+
+Space: Library Management App (key LMA), Scrum template
+Sprint: LMA Sprint 1, 4 Dec - 18 Dec 2026 (2 weeks), started
+Sprint goal: Deliver core library features: login, catalogue search, issue/return of books and fines
+
+Board columns at the time of the screenshot:
+  To Do (4):       LMA-7, LMA-8, LMA-9, LMA-10
+  In Progress (3): LMA-4, LMA-5, LMA-6
+  Done (3):        LMA-1, LMA-2, LMA-3
+
+"Scrum Board screenshot.jpg" in this folder shows the board. For a sharper image, open the
+board link and take your own screenshot.
